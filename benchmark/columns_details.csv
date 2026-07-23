@@ -1,0 +1,13 @@
+questionId;name;exact;onlyGold;onlyLlm;score
+0;main_facts.fact_contrat.salarie_id;True;False;False;1.0
+0;core_dimensions.dim_salarie.salarie_id;True;False;False;1.0
+0;main_facts.fact_contrat.code_type_contrat;True;False;False;1.0
+0;ref_data.ref_code_type_contrat.code;True;False;False;1.0
+0;main_facts.fact_contrat.contrat_id;False;False;True;1.0
+0;main_facts.fact_contrat.etablissement_rattachement_id;False;False;True;1.0
+0;main_facts.fact_contrat._deleted;True;False;False;0.7464879498662159
+0;core_dimensions.dim_salarie.matricule;True;False;False;0.5385291633988287
+0;core_dimensions.dim_salarie.prenom;True;False;False;0.5385291633988287
+0;core_dimensions.dim_salarie.nom;True;False;False;0.5385291633988287
+0;ref_data.ref_code_type_contrat.libelle;True;False;False;0.5860930825681218
+0;ref_data.ref_code_type_contrat.code_family;True;False;False;0.6390908768444616

@@ -1,0 +1,38 @@
+schema: main_facts
+table: fact_contrat
+description: Table generique des contrats pour benchmark anonymise
+joins:
+  - columns: salarie_id
+    source:
+      schema: core_dimensions
+      table: dim_salarie
+      columns: salarie_id
+  - columns: etablissement_rattachement_id
+    source:
+      schema: core_dimensions
+      table: dim_etablissement
+      columns: etablissement_id
+  - columns: code_type_contrat
+    source:
+      schema: ref_data
+      table: ref_code_type_contrat
+      columns: code
+columns:
+  - name: contrat_id
+    type: bigint
+    gold: true
+  - name: salarie_id
+    type: bigint
+    gold: true
+  - name: etablissement_rattachement_id
+    type: bigint
+    gold: true
+  - name: code_type_contrat
+    type: varchar
+    gold: true
+  - name: taux_travail_mensuel
+    type: numeric
+  - name: _deleted
+    type: timestamp
+  - name: date_fin_previsionnelle
+    type: date

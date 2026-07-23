@@ -1,0 +1,14 @@
+- questionId: 0
+  questions: >
+    Retrieve active apprenticeship contracts and show employee identity fields.
+  sql: |-
+    select distinct
+      ds.matricule,
+      ds.prenom,
+      ds.nom
+    from main_facts.fact_contrat fc
+    join ref_data.ref_code_type_contrat rct on rct.code = fc.code_type_contrat
+    join core_dimensions.dim_salarie ds on ds.salarie_id = fc.salarie_id
+    where rct.code_family = 'CONTRAT_TYPE'
+    and lower(rct.libelle) like lower('%apprentissage%')
+    and fc._deleted is null;

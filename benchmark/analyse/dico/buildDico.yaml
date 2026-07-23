@@ -1,0 +1,102 @@
+main_facts:
+  fact_contrat:
+    schema: main_facts
+    table: fact_contrat
+    description: Table generique des contrats pour benchmark anonymise
+    joins:
+    - columns: salarie_id
+      source:
+        schema: core_dimensions
+        table: dim_salarie
+        columns: salarie_id
+    - columns: etablissement_rattachement_id
+      source:
+        schema: core_dimensions
+        table: dim_etablissement
+        columns: etablissement_id
+    - columns: code_type_contrat
+      source:
+        schema: ref_data
+        table: ref_code_type_contrat
+        columns: code
+    columns:
+    - name: contrat_id
+      type: bigint
+      gold: true
+      description: Identifiant technique du contrat
+    - name: salarie_id
+      type: bigint
+      gold: true
+      description: Identifiant technique du salarie
+    - name: etablissement_rattachement_id
+      type: bigint
+      gold: true
+      description: Identifiant de l etablissement rattache au contrat
+    - name: code_type_contrat
+      type: varchar
+      gold: true
+      description: Code du type de contrat
+    - name: taux_travail_mensuel
+      type: numeric
+      description: Taux mensuel de travail en pourcentage
+    - name: _deleted
+      type: timestamp
+      description: Indicateur de suppression logique
+    - name: date_fin_previsionnelle
+      type: date
+      description: Date de fin previsionnelle du contrat
+core_dimensions:
+  dim_etablissement:
+    schema: core_dimensions
+    table: dim_etablissement
+    description: Generic establishment dimension for anonymized benchmark
+    columns:
+    - name: etablissement_id
+      type: bigint
+      gold: true
+      description: Identifiant technique de l etablissement
+    - name: siret
+      type: varchar
+      gold: true
+      description: Identifiant SIRET anonymise
+    - name: nom_etablissement
+      type: varchar
+      description: Nom anonymise de l etablissement
+  dim_salarie:
+    schema: core_dimensions
+    table: dim_salarie
+    description: Generic employee dimension for anonymized benchmark
+    columns:
+    - name: salarie_id
+      type: bigint
+      gold: true
+      description: Identifiant technique du salarie
+    - name: matricule
+      type: varchar
+      gold: true
+      description: Matricule technique du salarie
+    - name: prenom
+      type: varchar
+      gold: true
+      description: Prenom du salarie
+    - name: nom
+      type: varchar
+      gold: true
+      description: Nom du salarie
+ref_data:
+  ref_code_type_contrat:
+    schema: ref_data
+    table: ref_code_type_contrat
+    description: Reference codes for contract types (code table)
+    columns:
+    - name: code
+      type: varchar
+      gold: true
+      description: Code de reference
+    - name: code_family
+      type: varchar
+      description: Famille de code de reference
+    - name: libelle
+      type: varchar
+      gold: true
+      description: Libelle metier anonymise

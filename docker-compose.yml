@@ -1,0 +1,56 @@
+networks:
+  generic-net:
+
+services:
+  postgres:
+    image: postgres:17.4
+    container_name: generic_postgres
+    restart: unless-stopped
+    networks:
+      - generic-net   
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: genericdb
+      POSTGRES_DUMP: dump_04_02_Comments.dump
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    command: >
+      postgres
+      -c max_wal_size=4GB
+      -c checkpoint_completion_target=0.9
+      -c wal_buffers=64MB
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/:/docker-entrypoint-initdb.d
+  keycloak:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - 9080:8080
+    container_name: generic_keycloak
+    networks:
+      - generic-net
+    environment:
+      - KC_DB=postgres
+      - KC_DB_SCHEMA=keycloak
+      - KC_DB_URL=jdbc:postgresql://postgres:5432/genericdb?currentSchema=keycloak
+      - KC_DB_USERNAME=keycloak
+      - KC_DB_PASSWORD=keycloak
+      - KC_HOSTNAME=localhost
+      - KC_BOOTSTRAP_ADMIN_USERNAME=admin
+      - KC_BOOTSTRAP_ADMIN_PASSWORD=admin
+    volumes:
+      - ./docker/keycloak/:/opt/keycloak/data/import
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

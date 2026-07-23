@@ -1,0 +1,16 @@
+contrat_id: Identifiant technique du contrat
+salarie_id: Identifiant technique du salarie
+taux_travail_mensuel: Taux mensuel de travail en pourcentage
+_deleted: Indicateur de suppression logique
+date_fin_previsionnelle: Date de fin previsionnelle du contrat
+matricule: Matricule technique du salarie
+prenom: Prenom du salarie
+nom: Nom du salarie
+etablissement_id: Identifiant technique de l etablissement
+etablissement_rattachement_id: Identifiant de l etablissement rattache au contrat
+siret: Identifiant SIRET anonymise
+nom_etablissement: Nom anonymise de l etablissement
+code: Code de reference
+code_family: Famille de code de reference
+libelle: Libelle metier anonymise
+code_type_contrat: Code du type de contrat

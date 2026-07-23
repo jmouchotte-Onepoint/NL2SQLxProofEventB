@@ -1,0 +1,55 @@
+{
+  "id": "68020264-f79e-431d-a81f-26fdcf411d99",
+  "realm": "genericrealm",
+  "displayName": "Generic Chat",
+  "enabled": true,
+  "users": [
+    {
+      "id": "pirate",
+      "username": "pir",
+      "enabled": true,
+      "email": "pir-rate@example.com",
+      "realmRoles": ["default-roles-genericrealm"],
+      "firstName": "Pi",
+      "lastName": "Rate",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "pir",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "joker",
+      "username": "joke",
+      "enabled": true,
+      "email": "jo-ker@example.com",
+      "realmRoles": ["default-roles-genericrealm"],
+      "firstName": "Jo",
+      "lastName": "Ker",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "joke",
+          "temporary": false
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "generic-client",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "authorizationServicesEnabled": false,
+      "redirectUris": ["http://localhost:3000/*"],
+      "webOrigins": ["+"]
+    }
+  ]
+}

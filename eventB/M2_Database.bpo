@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.poFile org.eventb.core.poStamp="0">
+    <org.eventb.core.poPredicateSet name="CTXHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="OPERATOR" org.eventb.core.type="ℙ(OPERATOR)"/>
+        <org.eventb.core.poIdentifier name="STATE" org.eventb.core.type="ℙ(STATE)"/>
+        <org.eventb.core.poIdentifier name="INSTRUCTIONS" org.eventb.core.type="ℙ(INSTRUCTIONS)"/>
+        <org.eventb.core.poIdentifier name="DANGEROUS_FRAGMENT" org.eventb.core.type="ℙ(DANGEROUS_FRAGMENT)"/>
+        <org.eventb.core.poIdentifier name="JOIN_TYPE" org.eventb.core.type="ℙ(JOIN_TYPE)"/>
+        <org.eventb.core.poIdentifier name="LEFT" org.eventb.core.type="JOIN_TYPE"/>
+        <org.eventb.core.poIdentifier name="EQ" org.eventb.core.type="OPERATOR"/>
+        <org.eventb.core.poIdentifier name="IN" org.eventb.core.type="OPERATOR"/>
+        <org.eventb.core.poIdentifier name="SELECT" org.eventb.core.type="INSTRUCTIONS"/>
+        <org.eventb.core.poIdentifier name="BETWEEN" org.eventb.core.type="OPERATOR"/>
+        <org.eventb.core.poIdentifier name="INNER" org.eventb.core.type="JOIN_TYPE"/>
+        <org.eventb.core.poIdentifier name="VALID" org.eventb.core.type="STATE"/>
+        <org.eventb.core.poIdentifier name="CHAR" org.eventb.core.type="DANGEROUS_FRAGMENT"/>
+        <org.eventb.core.poIdentifier name="OR11" org.eventb.core.type="DANGEROUS_FRAGMENT"/>
+        <org.eventb.core.poIdentifier name="RIGHT" org.eventb.core.type="JOIN_TYPE"/>
+        <org.eventb.core.poIdentifier name="REJECTED" org.eventb.core.type="STATE"/>
+        <org.eventb.core.poIdentifier name="PENDING" org.eventb.core.type="STATE"/>
+        <org.eventb.core.poIdentifier name="LIKE" org.eventb.core.type="OPERATOR"/>
+        <org.eventb.core.poIdentifier name="INSERT" org.eventb.core.type="INSTRUCTIONS"/>
+        <org.eventb.core.poPredicate name="DANGEROUS_FRAGMENU" org.eventb.core.predicate="partition(STATE,{PENDING},{VALID},{REJECTED})" org.eventb.core.source="/v5.5/M0_Init_Context.buc|org.eventb.core.contextFile#M0_Init_Context|org.eventb.core.axiom#_dqa4az5mEfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poPredicate name="DANGEROUS_FRAGMENV" org.eventb.core.predicate="partition(OPERATOR,{LIKE},{BETWEEN},{IN},{EQ})" org.eventb.core.source="/v5.5/M0_Init_Context.buc|org.eventb.core.contextFile#M0_Init_Context|org.eventb.core.axiom#_dqbfcD5mEfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poPredicate name="DANGEROUS_FRAGMENW" org.eventb.core.predicate="partition(JOIN_TYPE,{LEFT},{RIGHT},{INNER})" org.eventb.core.source="/v5.5/M0_Init_Context.buc|org.eventb.core.contextFile#M0_Init_Context|org.eventb.core.axiom#_dqbfcT5mEfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poPredicate name="DANGEROUS_FRAGMENX" org.eventb.core.predicate="partition(INSTRUCTIONS,{SELECT},{INSERT})" org.eventb.core.source="/v5.5/M0_Init_Context.buc|org.eventb.core.contextFile#M0_Init_Context|org.eventb.core.axiom#_zV1b8j5mEfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poPredicate name="DANGEROUS_FRAGMENY" org.eventb.core.predicate="partition(DANGEROUS_FRAGMENT,{OR11},{CHAR})" org.eventb.core.source="/v5.5/M0_Init_Context.buc|org.eventb.core.contextFile#M0_Init_Context|org.eventb.core.axiom#_NyVt8z59EfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poIdentifier name="USERS" org.eventb.core.type="ℙ(USERS)"/>
+        <org.eventb.core.poIdentifier name="QUERY_FRAGMENT" org.eventb.core.type="ℙ(QUERY_FRAGMENT)"/>
+        <org.eventb.core.poIdentifier name="query_type" org.eventb.core.type="INSTRUCTIONS"/>
+        <org.eventb.core.poIdentifier name="null_pattern" org.eventb.core.type="DANGEROUS_FRAGMENT"/>
+        <org.eventb.core.poIdentifier name="query_user" org.eventb.core.type="USERS"/>
+        <org.eventb.core.poIdentifier name="allowed_query_type" org.eventb.core.type="ℙ(INSTRUCTIONS)"/>
+        <org.eventb.core.poIdentifier name="mapper_query_dfragment" org.eventb.core.type="ℙ(QUERY_FRAGMENT×DANGEROUS_FRAGMENT)"/>
+        <org.eventb.core.poIdentifier name="query_segment" org.eventb.core.type="ℙ(QUERY_FRAGMENT)"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmenu" org.eventb.core.predicate="allowed_query_type⊆INSTRUCTIONS" org.eventb.core.source="/v5.5/M1_Query_Context.buc|org.eventb.core.contextFile#M1_Query_Context|org.eventb.core.axiom#_zH4c0C5-EfG-B6bMZKlLxA"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmenv" org.eventb.core.predicate="allowed_query_type≠(∅ ⦂ ℙ(INSTRUCTIONS))" org.eventb.core.source="/v5.5/M1_Query_Context.buc|org.eventb.core.contextFile#M1_Query_Context|org.eventb.core.axiom#_zH4c0S5-EfG-B6bMZKlLxA"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmenw" org.eventb.core.predicate="null_pattern∈DANGEROUS_FRAGMENT" org.eventb.core.source="/v5.5/M1_Query_Context.buc|org.eventb.core.contextFile#M1_Query_Context|org.eventb.core.axiom#_9ZMh0D5nEfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmenx" org.eventb.core.predicate="null_pattern∈DANGEROUS_FRAGMENT∧null_pattern∈DANGEROUS_FRAGMENT" org.eventb.core.source="/v5.5/M1_Query_Context.buc|org.eventb.core.contextFile#M1_Query_Context|org.eventb.core.axiom#_9ZMh0T5nEfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmeny" org.eventb.core.predicate="mapper_query_dfragment∈QUERY_FRAGMENT ↔ DANGEROUS_FRAGMENT" org.eventb.core.source="/v5.5/M1_Query_Context.buc|org.eventb.core.contextFile#M1_Query_Context|org.eventb.core.axiom#_3aHZoD56EfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmenz" org.eventb.core.predicate="query_user∈USERS" org.eventb.core.source="/v5.5/M1_Query_Context.buc|org.eventb.core.contextFile#M1_Query_Context|org.eventb.core.axiom#_zDtxMD5mEfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmen{" org.eventb.core.predicate="query_type∈INSTRUCTIONS" org.eventb.core.source="/v5.5/M1_Query_Context.buc|org.eventb.core.contextFile#M1_Query_Context|org.eventb.core.axiom#_cq_k8CdrEfGfWNIodzSCBw"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmen|" org.eventb.core.predicate="query_segment⊆QUERY_FRAGMENT" org.eventb.core.source="/v5.5/M1_Query_Context.buc|org.eventb.core.contextFile#M1_Query_Context|org.eventb.core.axiom#_h4lNkSj_EfGxYKonYDAW5g"/>
+        <org.eventb.core.poIdentifier name="SCHEMA" org.eventb.core.type="ℙ(SCHEMA)"/>
+        <org.eventb.core.poIdentifier name="COLUMN" org.eventb.core.type="ℙ(COLUMN)"/>
+        <org.eventb.core.poIdentifier name="TABLE" org.eventb.core.type="ℙ(TABLE)"/>
+        <org.eventb.core.poIdentifier name="allowed_columns" org.eventb.core.type="ℙ(COLUMN)"/>
+        <org.eventb.core.poIdentifier name="query_structure" org.eventb.core.type="ℙ(SCHEMA×TABLE×COLUMN)"/>
+        <org.eventb.core.poIdentifier name="allowed_schemas" org.eventb.core.type="ℙ(SCHEMA)"/>
+        <org.eventb.core.poIdentifier name="allowed_tables" org.eventb.core.type="ℙ(TABLE)"/>
+        <org.eventb.core.poIdentifier name="safe_structure" org.eventb.core.type="ℙ(SCHEMA×TABLE×COLUMN)"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmen}" org.eventb.core.predicate="allowed_schemas⊆SCHEMA" org.eventb.core.source="/v5.5/M2_Database_Context.buc|org.eventb.core.contextFile#M2_Database_Context|org.eventb.core.axiom#_9wA9tSduEfGfWNIodzSCBw"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmen~" org.eventb.core.predicate="allowed_tables⊆TABLE" org.eventb.core.source="/v5.5/M2_Database_Context.buc|org.eventb.core.contextFile#M2_Database_Context|org.eventb.core.axiom#_9wBkwCduEfGfWNIodzSCBw"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmeo'" org.eventb.core.predicate="allowed_columns⊆COLUMN" org.eventb.core.source="/v5.5/M2_Database_Context.buc|org.eventb.core.contextFile#M2_Database_Context|org.eventb.core.axiom#_9wBkwSduEfGfWNIodzSCBw"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmeo(" org.eventb.core.predicate="safe_structure⊆SCHEMA × TABLE × COLUMN" org.eventb.core.source="/v5.5/M2_Database_Context.buc|org.eventb.core.contextFile#M2_Database_Context|org.eventb.core.axiom#_CJxKUD5nEfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmeo)" org.eventb.core.predicate="query_structure⊆SCHEMA × TABLE × COLUMN" org.eventb.core.source="/v5.5/M2_Database_Context.buc|org.eventb.core.contextFile#M2_Database_Context|org.eventb.core.axiom#_LkLrUC3JEfGAj-AjQUivTg"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="ABSHYP" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="current_element" org.eventb.core.type="ℙ(SCHEMA×TABLE×COLUMN)"/>
+        <org.eventb.core.poIdentifier name="current_qtype" org.eventb.core.type="INSTRUCTIONS"/>
+        <org.eventb.core.poIdentifier name="current_segments" org.eventb.core.type="ℙ(QUERY_FRAGMENT)"/>
+        <org.eventb.core.poIdentifier name="query_type_state" org.eventb.core.type="STATE"/>
+        <org.eventb.core.poIdentifier name="query_element_state" org.eventb.core.type="STATE"/>
+        <org.eventb.core.poPredicate name="query_element_statf" org.eventb.core.predicate="query_type_state∈STATE" org.eventb.core.source="/v5.5/M1_Query.bum|org.eventb.core.machineFile#M1_Query|org.eventb.core.invariant#_fCv7ICeaEfGJkvAtgibJPA"/>
+        <org.eventb.core.poPredicate name="query_element_statg" org.eventb.core.predicate="current_segments⊆QUERY_FRAGMENT" org.eventb.core.source="/v5.5/M1_Query.bum|org.eventb.core.machineFile#M1_Query|org.eventb.core.invariant#_t1xQMj5nEfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poPredicate name="query_element_stath" org.eventb.core.predicate="current_qtype∈INSTRUCTIONS" org.eventb.core.source="/v5.5/M1_Query.bum|org.eventb.core.machineFile#M1_Query|org.eventb.core.invariant#_zM85gSdsEfGfWNIodzSCBw"/>
+        <org.eventb.core.poPredicate name="query_element_stati" org.eventb.core.predicate="query_type_state=VALID⇒current_qtype∈allowed_query_type∧mapper_query_dfragment[current_segments]∩DANGEROUS_FRAGMENT=(∅ ⦂ ℙ(DANGEROUS_FRAGMENT))" org.eventb.core.source="/v5.5/M1_Query.bum|org.eventb.core.machineFile#M1_Query|org.eventb.core.invariant#_ruMV4CkBEfGxYKonYDAW5g"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poSequent name="INITIALISATION/inv_element;/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#EVTALLHYPquery_element_statf"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="(∅ ⦂ ℙ(SCHEMA×TABLE×COLUMN))⊆allowed_schemas × allowed_tables × allowed_columns" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_wSLIIC3HEfGAj-AjQUivTg"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="ABSTRACT" org.eventb.core.source="/v5.5/M1_Query.bum|org.eventb.core.machineFile#M1_Query|org.eventb.core.event#'"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="CONCRETE" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#'"/>
+        <org.eventb.core.poSource name="SEQHYT" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_wSLIIC3HEfGAj-AjQUivTg"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poSequent#INITIALISATION\/inv_element;\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYV" org.eventb.core.poSelHintFst="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD1"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poSequent name="INITIALISATION/inv_safe;/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#EVTALLHYPquery_element_statf"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="∀s⦂SCHEMA,t⦂TABLE,c⦂COLUMN·s ↦ t ↦ c∈(∅ ⦂ ℙ(SCHEMA×TABLE×COLUMN))⇒s ↦ t ↦ c∈safe_structure∧s∈allowed_schemas∧t∈allowed_tables∧c∈allowed_columns" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_dTzkMC3IEfGAj-AjQUivTg"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="ABSTRACT" org.eventb.core.source="/v5.5/M1_Query.bum|org.eventb.core.machineFile#M1_Query|org.eventb.core.event#'"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="CONCRETE" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#'"/>
+        <org.eventb.core.poSource name="SEQHYT" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_dTzkMC3IEfGAj-AjQUivTg"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poSequent#INITIALISATION\/inv_safe;\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYV" org.eventb.core.poSelHintFst="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD2"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poSequent name="INITIALISATION/inv_elm_valid;/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#EVTALLHYPquery_element_statf"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="PENDING=VALID⇒(∅ ⦂ ℙ(SCHEMA×TABLE×COLUMN))=query_structure" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_mFdU4C5pEfGuwaioRYFjWA"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="ABSTRACT" org.eventb.core.source="/v5.5/M1_Query.bum|org.eventb.core.machineFile#M1_Query|org.eventb.core.event#'"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="CONCRETE" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#'"/>
+        <org.eventb.core.poSource name="SEQHYT" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_mFdU4C5pEfGuwaioRYFjWA"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poSequent#INITIALISATION\/inv_elm_valid;\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYV" org.eventb.core.poSelHintFst="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD3"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTquery_element_statf" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="current_qtype'" org.eventb.core.type="INSTRUCTIONS"/>
+        <org.eventb.core.poIdentifier name="query_element_state'" org.eventb.core.type="STATE"/>
+        <org.eventb.core.poIdentifier name="query_type_state'" org.eventb.core.type="STATE"/>
+        <org.eventb.core.poIdentifier name="current_element'" org.eventb.core.type="ℙ(SCHEMA×TABLE×COLUMN)"/>
+        <org.eventb.core.poIdentifier name="current_segments'" org.eventb.core.type="ℙ(QUERY_FRAGMENT)"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPquery_element_statf" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#EVTIDENTquery_element_statf" org.eventb.core.poStamp="0"/>
+    <org.eventb.core.poSequent name="ValidateStructure/inv_elm_valid;/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#EVTALLHYPquery_element_statg"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="VALID=VALID⇒current_element=query_structure" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_mFdU4C5pEfGuwaioRYFjWA"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_I6s4ACdwEfGfWNIodzSCBw"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_mFdU4C5pEfGuwaioRYFjWA"/>
+        <org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poSequent#ValidateStructure\/inv_elm_valid;\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD3"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTquery_element_statg" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="query_element_state'" org.eventb.core.type="STATE"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPquery_element_statg" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#EVTIDENTquery_element_statg" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="query_type_state=VALID" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_I6s4ACdwEfGfWNIodzSCBw|org.eventb.core.guard#_VgzpIDAREfGpDsLhkA56BQ"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="query_element_state=PENDING" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_I6s4ACdwEfGfWNIodzSCBw|org.eventb.core.guard#__m4mYS0ZEfGozNJR55fhdA"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="current_element=query_structure" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_I6s4ACdwEfGfWNIodzSCBw|org.eventb.core.guard#_xfmxUC3XEfG28uLr_yUV1g"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poSequent name="AddElement/inv_element;/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#EVTALLHYPquery_element_stath"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="current_element∪{schema ↦ table ↦ col}⊆allowed_schemas × allowed_tables × allowed_columns" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_wSLIIC3HEfGAj-AjQUivTg"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_HzeDsC3SEfGAj-AjQUivTg"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_wSLIIC3HEfGAj-AjQUivTg"/>
+        <org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poSequent#AddElement\/inv_element;\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD1"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poSequent name="AddElement/inv_safe;/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#EVTALLHYPquery_element_stath"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="∀s⦂SCHEMA,t⦂TABLE,c⦂COLUMN·s ↦ t ↦ c∈current_element∪{schema ↦ table ↦ col}⇒s ↦ t ↦ c∈safe_structure∧s∈allowed_schemas∧t∈allowed_tables∧c∈allowed_columns" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_dTzkMC3IEfGAj-AjQUivTg"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_HzeDsC3SEfGAj-AjQUivTg"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_dTzkMC3IEfGAj-AjQUivTg"/>
+        <org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poSequent#AddElement\/inv_safe;\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD2"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poSequent name="AddElement/inv_elm_valid;/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#EVTALLHYPquery_element_stath"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="query_element_state=VALID⇒current_element∪{schema ↦ table ↦ col}=query_structure" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_mFdU4C5pEfGuwaioRYFjWA"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_HzeDsC3SEfGAj-AjQUivTg"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_mFdU4C5pEfGuwaioRYFjWA"/>
+        <org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poSequent#AddElement\/inv_elm_valid;\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD3"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTquery_element_stath" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="schema" org.eventb.core.type="SCHEMA"/>
+        <org.eventb.core.poIdentifier name="col" org.eventb.core.type="COLUMN"/>
+        <org.eventb.core.poIdentifier name="current_element'" org.eventb.core.type="ℙ(SCHEMA×TABLE×COLUMN)"/>
+        <org.eventb.core.poIdentifier name="table" org.eventb.core.type="TABLE"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPquery_element_stath" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#EVTIDENTquery_element_stath" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="query_type_state=VALID" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_HzeDsC3SEfGAj-AjQUivTg|org.eventb.core.guard#_Vg0QMDAREfGpDsLhkA56BQ"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="query_element_state=PENDING" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_HzeDsC3SEfGAj-AjQUivTg|org.eventb.core.guard#_vWj4oC3AEfGozNJR55fhdA"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="schema ↦ table ↦ col∉current_element" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_HzeDsC3SEfGAj-AjQUivTg|org.eventb.core.guard#_OMClwC3GEfGozNJR55fhdA"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="schema ↦ table ↦ col∈query_structure" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_HzeDsC3SEfGAj-AjQUivTg|org.eventb.core.guard#_JeIdcC3MEfGAj-AjQUivTg"/>
+        <org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="schema ↦ table ↦ col∈safe_structure" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_HzeDsC3SEfGAj-AjQUivTg|org.eventb.core.guard#_THkvQD5nEfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="schema∈allowed_schemas∧table∈allowed_tables∧col∈allowed_columns" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_HzeDsC3SEfGAj-AjQUivTg|org.eventb.core.guard#_vq24My3BEfGozNJR55fhdA"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poSequent name="RejectedNotAllowedElement/inv_elm_valid;/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#EVTALLHYPquery_element_stati"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="REJECTED=VALID⇒current_element=query_structure" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_mFdU4C5pEfGuwaioRYFjWA"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_eImSoC3SEfGAj-AjQUivTg"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_mFdU4C5pEfGuwaioRYFjWA"/>
+        <org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poSequent#RejectedNotAllowedElement\/inv_elm_valid;\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD3"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTquery_element_stati" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="schema" org.eventb.core.type="SCHEMA"/>
+        <org.eventb.core.poIdentifier name="col" org.eventb.core.type="COLUMN"/>
+        <org.eventb.core.poIdentifier name="query_element_state'" org.eventb.core.type="STATE"/>
+        <org.eventb.core.poIdentifier name="table" org.eventb.core.type="TABLE"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPquery_element_stati" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#EVTIDENTquery_element_stati" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="query_type_state=VALID" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_eImSoC3SEfGAj-AjQUivTg|org.eventb.core.guard#_Vg03QDAREfGpDsLhkA56BQ"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="query_element_state=PENDING" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_eImSoC3SEfGAj-AjQUivTg|org.eventb.core.guard#_V8elxS3SEfGAj-AjQUivTg"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="schema ↦ table ↦ col∈query_structure" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_eImSoC3SEfGAj-AjQUivTg|org.eventb.core.guard#_V8elxi3SEfGAj-AjQUivTg"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="schema∉allowed_schemas∨table∉allowed_tables∨col∉allowed_columns" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_eImSoC3SEfGAj-AjQUivTg|org.eventb.core.guard#_eImSoS3SEfGAj-AjQUivTg"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poSequent name="RejectedNotSafeElement/inv_elm_valid;/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#EVTALLHYPquery_element_statj"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="REJECTED=VALID⇒current_element=query_structure" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_mFdU4C5pEfGuwaioRYFjWA"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_uaUNoS3SEfGAj-AjQUivTg"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_mFdU4C5pEfGuwaioRYFjWA"/>
+        <org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poSequent#RejectedNotSafeElement\/inv_elm_valid;\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD3"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTquery_element_statj" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="schema" org.eventb.core.type="SCHEMA"/>
+        <org.eventb.core.poIdentifier name="col" org.eventb.core.type="COLUMN"/>
+        <org.eventb.core.poIdentifier name="query_element_state'" org.eventb.core.type="STATE"/>
+        <org.eventb.core.poIdentifier name="table" org.eventb.core.type="TABLE"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPquery_element_statj" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#EVTIDENTquery_element_statj" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="query_type_state=VALID" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_uaUNoS3SEfGAj-AjQUivTg|org.eventb.core.guard#_Vg03QTAREfGpDsLhkA56BQ"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="query_element_state=PENDING" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_uaUNoS3SEfGAj-AjQUivTg|org.eventb.core.guard#_uaU0sC3SEfGAj-AjQUivTg"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="schema ↦ table ↦ col∈query_structure" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_uaUNoS3SEfGAj-AjQUivTg|org.eventb.core.guard#_uaU0sS3SEfGAj-AjQUivTg"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="schema ↦ table ↦ col∉safe_structure" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.event#_uaUNoS3SEfGAj-AjQUivTg|org.eventb.core.guard#_THlWUD5nEfGBkNnRVg_R5Q"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTIDENTquery_element_statk" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="query_type_state'" org.eventb.core.type="STATE"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPquery_element_statk" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#EVTIDENTquery_element_statk" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="query_type_state=PENDING" org.eventb.core.source="/v5.5/M1_Query.bum|org.eventb.core.machineFile#M1_Query|org.eventb.core.event#_C6UGAC0aEfGozNJR55fhdA|org.eventb.core.guard#_C6UGAS0aEfGozNJR55fhdA"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="current_qtype∈allowed_query_type" org.eventb.core.source="/v5.5/M1_Query.bum|org.eventb.core.machineFile#M1_Query|org.eventb.core.event#_C6UGAC0aEfGozNJR55fhdA|org.eventb.core.guard#_C6UGAi0aEfGozNJR55fhdA"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="mapper_query_dfragment[current_segments]∩DANGEROUS_FRAGMENT=(∅ ⦂ ℙ(DANGEROUS_FRAGMENT))" org.eventb.core.source="/v5.5/M1_Query.bum|org.eventb.core.machineFile#M1_Query|org.eventb.core.event#_C6UGAC0aEfGozNJR55fhdA|org.eventb.core.guard#_C6UGAy0aEfGozNJR55fhdA"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTIDENTquery_element_statl" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="query_type_state'" org.eventb.core.type="STATE"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPquery_element_statl" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#EVTIDENTquery_element_statl" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="query_type_state=PENDING" org.eventb.core.source="/v5.5/M1_Query.bum|org.eventb.core.machineFile#M1_Query|org.eventb.core.event#_UcH0Ayj1EfG-jdjuvxgN-w|org.eventb.core.guard#_3RS4sidsEfGfWNIodzSCBw"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="current_qtype∉allowed_query_type" org.eventb.core.source="/v5.5/M1_Query.bum|org.eventb.core.machineFile#M1_Query|org.eventb.core.event#_UcH0Ayj1EfG-jdjuvxgN-w|org.eventb.core.guard#_QG1SECdxEfGfWNIodzSCBw"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTIDENTquery_element_statm" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="query_type_state'" org.eventb.core.type="STATE"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPquery_element_statm" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#EVTIDENTquery_element_statm" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="mapper_query_dfragment[current_segments]∩DANGEROUS_FRAGMENT≠(∅ ⦂ ℙ(DANGEROUS_FRAGMENT))" org.eventb.core.source="/v5.5/M1_Query.bum|org.eventb.core.machineFile#M1_Query|org.eventb.core.event#_t1x3Qj5nEfGBkNnRVg_R5Q|org.eventb.core.guard#_t1x3Qz5nEfGBkNnRVg_R5Q"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="ALLHYP" org.eventb.core.parentSet="/v5.5/M2_Database.bpo|org.eventb.core.poFile#M2_Database|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="query_element_state∈STATE" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_PqRwQC3EEfGozNJR55fhdA"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="current_element⊆allowed_schemas × allowed_tables × allowed_columns" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_wSLIIC3HEfGAj-AjQUivTg"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="∀s⦂SCHEMA,t⦂TABLE,c⦂COLUMN·s ↦ t ↦ c∈current_element⇒s ↦ t ↦ c∈safe_structure∧s∈allowed_schemas∧t∈allowed_tables∧c∈allowed_columns" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_dTzkMC3IEfGAj-AjQUivTg"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="query_element_state=VALID⇒current_element=query_structure" org.eventb.core.source="/v5.5/M2_Database.bum|org.eventb.core.machineFile#M2_Database|org.eventb.core.invariant#_mFdU4C5pEfGuwaioRYFjWA"/>
+    </org.eventb.core.poPredicateSet>
+</org.eventb.core.poFile>

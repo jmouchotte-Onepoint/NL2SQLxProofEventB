@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.machineFile org.eventb.core.configuration="org.eventb.core.fwd" org.eventb.core.generated="false" org.eventb.texttools.text_lastmodified="1777558913597" org.eventb.texttools.text_representation="machine M5_Authorizations1 refines M5_Authorizations  sees Test_Valid_Context&#10;&#10;variables query_type_state current_qtype current_segments query_element_state current_element query_conditions_state current_conditions query_joins_state current_joins query_auth_state current_datas current_user current_qselected_datas can_access&#10;&#10;events&#10;  event INITIALISATION extends INITIALISATION&#10;  end&#10;&#10;  event ValidateData extends ValidateData&#10;  end&#10;&#10;  event AddData extends AddData&#10;  end&#10;&#10;  event RejectDataNotFound extends RejectDataNotFound&#10;  end&#10;&#10;  event RejectDataNotAllowed extends RejectDataNotAllowed&#10;  end&#10;&#10;  event RejectDataForbidden extends RejectDataForbidden&#10;  end&#10;&#10;  event ValidateJoin extends ValidateJoin&#10;  end&#10;&#10;  event AddJoin extends AddJoin&#10;  end&#10;&#10;  event RejectJoinNotSafe extends RejectJoinNotSafe&#10;  end&#10;&#10;  event RejectJoinOperator extends RejectJoinOperator&#10;  end&#10;&#10;  event RejectJoinType extends RejectJoinType&#10;  end&#10;&#10;  event RejectJoinElement extends RejectJoinElement&#10;  end&#10;&#10;  event ValidateConditions extends ValidateConditions&#10;  end&#10;&#10;  event AddCondition extends AddCondition&#10;  end&#10;&#10;  event RejectConditionValues extends RejectConditionValues&#10;  end&#10;&#10;  event RejectConditionOperator extends RejectConditionOperator&#10;  end&#10;&#10;  event RejectConditionElement extends RejectConditionElement&#10;  end&#10;&#10;  event ValidateStructure extends ValidateStructure&#10;  end&#10;&#10;  event AddElement extends AddElement&#10;  end&#10;&#10;  event RejectedNotAllowedElement extends RejectedNotAllowedElement&#10;  end&#10;&#10;  event RejectedNotSafeElement extends RejectedNotSafeElement&#10;  end&#10;&#10;  event ValidateQuery extends ValidateQuery&#10;  end&#10;&#10;  event RejectQueryType extends RejectQueryType&#10;  end&#10;&#10;  event RejectDangerousSegment extends RejectDangerousSegment&#10;  end&#10;end&#10;" version="5">
+    <org.eventb.core.refinesMachine name="'" org.eventb.core.target="M5_Authorizations"/>
+    <org.eventb.core.seesContext name="_Cqt4wESdEfGwi_3Ax9CUZw" org.eventb.core.target="Test_Valid_Context"/>
+    <org.eventb.core.variable name="_FKztMC5zEfGuwaioRYFjWA" org.eventb.core.generated="false" org.eventb.core.identifier="query_type_state"/>
+    <org.eventb.core.variable name="_sAub8y0VEfGozNJR55fhdA" org.eventb.core.generated="false" org.eventb.core.identifier="current_qtype"/>
+    <org.eventb.core.variable name="_dQ6HAD54EfGBkNnRVg_R5Q" org.eventb.core.generated="false" org.eventb.core.identifier="current_segments"/>
+    <org.eventb.core.variable name="_FK0UQC5zEfGuwaioRYFjWA" org.eventb.core.generated="false" org.eventb.core.identifier="query_element_state"/>
+    <org.eventb.core.variable name="_FK0UQS5zEfGuwaioRYFjWA" org.eventb.core.generated="false" org.eventb.core.identifier="current_element"/>
+    <org.eventb.core.variable name="_c8VpwS2kEfGozNJR55fhdA" org.eventb.core.generated="false" org.eventb.core.identifier="query_conditions_state"/>
+    <org.eventb.core.variable name="_sAub-i0VEfGozNJR55fhdA" org.eventb.core.generated="false" org.eventb.core.identifier="current_conditions"/>
+    <org.eventb.core.variable name="_c8Vpwi2kEfGozNJR55fhdA" org.eventb.core.generated="false" org.eventb.core.identifier="query_joins_state"/>
+    <org.eventb.core.variable name="_sAub_C0VEfGozNJR55fhdA" org.eventb.core.generated="false" org.eventb.core.identifier="current_joins"/>
+    <org.eventb.core.variable name="_FK0UQi5zEfGuwaioRYFjWA" org.eventb.core.generated="false" org.eventb.core.identifier="query_auth_state"/>
+    <org.eventb.core.variable name="_sAub_i0VEfGozNJR55fhdA" org.eventb.core.generated="false" org.eventb.core.identifier="current_datas"/>
+    <org.eventb.core.variable name="_f7rukC_7EfGpDsLhkA56BQ" org.eventb.core.generated="false" org.eventb.core.identifier="current_user"/>
+    <org.eventb.core.variable name="_2RNQIC58EfG-B6bMZKlLxA" org.eventb.core.generated="false" org.eventb.core.identifier="current_qselected_datas"/>
+    <org.eventb.core.variable name="_7MlegjJtEfG2G5JkHksYrA" org.eventb.core.generated="false" org.eventb.core.identifier="can_access"/>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdB" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="INITIALISATION"/>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdC" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="ValidateData">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="ValidateData"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdD" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="AddData">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="AddData"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdE" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="RejectDataNotFound">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="RejectDataNotFound"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdF" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="RejectDataNotAllowed">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="RejectDataNotAllowed"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdG" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="RejectDataForbidden">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="RejectDataForbidden"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdH" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="ValidateJoin">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="ValidateJoin"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdI" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="AddJoin">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="AddJoin"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdJ" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="RejectJoinNotSafe">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="RejectJoinNotSafe"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdK" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="RejectJoinOperator">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="RejectJoinOperator"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdL" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="RejectJoinType">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="RejectJoinType"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdM" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="RejectJoinElement">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="RejectJoinElement"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdN" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="ValidateConditions">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="ValidateConditions"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdO" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="AddCondition">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="AddCondition"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdP" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="RejectConditionValues">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="RejectConditionValues"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdQ" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="RejectConditionOperator">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="RejectConditionOperator"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdR" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="RejectConditionElement">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="RejectConditionElement"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdS" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="ValidateStructure">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="ValidateStructure"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdT" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="AddElement">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="AddElement"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdU" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="RejectedNotAllowedElement">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="RejectedNotAllowedElement"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdV" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="RejectedNotSafeElement">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="RejectedNotSafeElement"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdW" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="ValidateQuery">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="ValidateQuery"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdX" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="RejectQueryType">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="RejectQueryType"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="_sAub_i0VEfGozNJR55fhdY" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.generated="false" org.eventb.core.label="RejectDangerousSegment">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="RejectDangerousSegment"/>
+    </org.eventb.core.event>
+</org.eventb.core.machineFile>

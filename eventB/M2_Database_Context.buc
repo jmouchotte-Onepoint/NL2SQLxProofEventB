@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.contextFile org.eventb.core.configuration="org.eventb.core.fwd;de.prob.symbolic.ctxBase" org.eventb.core.generated="false" org.eventb.texttools.text_lastmodified="1776892450634" org.eventb.texttools.text_representation="context M2_Database_Context extends M1_Query_Context&#10;&#10;sets SCHEMA TABLE COLUMN&#10;&#10;constants&#10;&#9;allowed_schemas&#10;&#9;allowed_tables&#10;&#9;allowed_columns&#10;&#10;&#9;safe_structure&#10;&#9;query_structure&#10;&#10;axioms&#10;  @type1; allowed_schemas ⊆ SCHEMA&#10;  @type2; allowed_tables ⊆ TABLE&#10;  @type3; allowed_columns ⊆ COLUMN&#10;&#10;  @init_safe_structure; safe_structure ⊆ (SCHEMA × TABLE × COLUMN)&#10;  @query_structure; query_structure ⊆ (SCHEMA × TABLE × COLUMN)&#10;end&#10;" version="3">
+    <org.eventb.core.extendsContext name="_cnmssDAREfGpDsLhkA56BQ" org.eventb.core.target="M1_Query_Context"/>
+    <org.eventb.core.constant name="_9wAWoSduEfGfWNIodzSCBw" org.eventb.core.generated="false" org.eventb.core.identifier="allowed_schemas"/>
+    <org.eventb.core.constant name="_9wA9sSduEfGfWNIodzSCBw" org.eventb.core.generated="false" org.eventb.core.identifier="allowed_tables"/>
+    <org.eventb.core.constant name="_9wA9syduEfGfWNIodzSCBw" org.eventb.core.generated="false" org.eventb.core.identifier="allowed_columns"/>
+    <org.eventb.core.axiom name="_9wA9tSduEfGfWNIodzSCBw" org.eventb.core.generated="false" org.eventb.core.label="type1;" org.eventb.core.predicate="allowed_schemas ⊆ SCHEMA"/>
+    <org.eventb.core.axiom name="_9wBkwCduEfGfWNIodzSCBw" org.eventb.core.generated="false" org.eventb.core.label="type2;" org.eventb.core.predicate="allowed_tables ⊆ TABLE"/>
+    <org.eventb.core.axiom name="_9wBkwSduEfGfWNIodzSCBw" org.eventb.core.generated="false" org.eventb.core.label="type3;" org.eventb.core.predicate="allowed_columns ⊆ COLUMN"/>
+    <org.eventb.core.carrierSet name="_fSK0ACeWEfGpr-k7h9NnKw" org.eventb.core.generated="false" org.eventb.core.identifier="SCHEMA"/>
+    <org.eventb.core.carrierSet name="_fSLbECeWEfGpr-k7h9NnKw" org.eventb.core.generated="false" org.eventb.core.identifier="TABLE"/>
+    <org.eventb.core.carrierSet name="_fSLbESeWEfGpr-k7h9NnKw" org.eventb.core.generated="false" org.eventb.core.identifier="COLUMN"/>
+    <org.eventb.core.axiom name="_CJxKUD5nEfGBkNnRVg_R5Q" org.eventb.core.generated="false" org.eventb.core.label="init_safe_structure;" org.eventb.core.predicate="safe_structure ⊆ (SCHEMA × TABLE × COLUMN)"/>
+    <org.eventb.core.axiom name="_LkLrUC3JEfGAj-AjQUivTg" org.eventb.core.generated="false" org.eventb.core.label="query_structure;" org.eventb.core.predicate="query_structure ⊆ (SCHEMA × TABLE × COLUMN)"/>
+    <org.eventb.core.constant name="_CJxKUT5nEfGBkNnRVg_R5Q" org.eventb.core.generated="false" org.eventb.core.identifier="safe_structure"/>
+    <org.eventb.core.constant name="_GgA1AD5rEfGBkNnRVg_R5Q" org.eventb.core.generated="false" org.eventb.core.identifier="query_structure"/>
+</org.eventb.core.contextFile>

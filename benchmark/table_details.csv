@@ -1,0 +1,4 @@
+questionId;name;exact;onlyGold;onlyLlm;score
+0;main_facts.fact_contrat;True;False;False;0.7277577571935763
+0;core_dimensions.dim_salarie;True;False;False;0.6867041927035632
+0;ref_data.ref_code_type_contrat;True;False;False;0.664349120220553

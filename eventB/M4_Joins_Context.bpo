@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.poFile org.eventb.core.poStamp="0">
+    <org.eventb.core.poPredicateSet name="ABSHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="OPERATOR" org.eventb.core.type="ℙ(OPERATOR)"/>
+        <org.eventb.core.poIdentifier name="STATE" org.eventb.core.type="ℙ(STATE)"/>
+        <org.eventb.core.poIdentifier name="INSTRUCTIONS" org.eventb.core.type="ℙ(INSTRUCTIONS)"/>
+        <org.eventb.core.poIdentifier name="DANGEROUS_FRAGMENT" org.eventb.core.type="ℙ(DANGEROUS_FRAGMENT)"/>
+        <org.eventb.core.poIdentifier name="JOIN_TYPE" org.eventb.core.type="ℙ(JOIN_TYPE)"/>
+        <org.eventb.core.poIdentifier name="LEFT" org.eventb.core.type="JOIN_TYPE"/>
+        <org.eventb.core.poIdentifier name="EQ" org.eventb.core.type="OPERATOR"/>
+        <org.eventb.core.poIdentifier name="IN" org.eventb.core.type="OPERATOR"/>
+        <org.eventb.core.poIdentifier name="SELECT" org.eventb.core.type="INSTRUCTIONS"/>
+        <org.eventb.core.poIdentifier name="BETWEEN" org.eventb.core.type="OPERATOR"/>
+        <org.eventb.core.poIdentifier name="INNER" org.eventb.core.type="JOIN_TYPE"/>
+        <org.eventb.core.poIdentifier name="VALID" org.eventb.core.type="STATE"/>
+        <org.eventb.core.poIdentifier name="CHAR" org.eventb.core.type="DANGEROUS_FRAGMENT"/>
+        <org.eventb.core.poIdentifier name="OR11" org.eventb.core.type="DANGEROUS_FRAGMENT"/>
+        <org.eventb.core.poIdentifier name="RIGHT" org.eventb.core.type="JOIN_TYPE"/>
+        <org.eventb.core.poIdentifier name="REJECTED" org.eventb.core.type="STATE"/>
+        <org.eventb.core.poIdentifier name="PENDING" org.eventb.core.type="STATE"/>
+        <org.eventb.core.poIdentifier name="LIKE" org.eventb.core.type="OPERATOR"/>
+        <org.eventb.core.poIdentifier name="INSERT" org.eventb.core.type="INSTRUCTIONS"/>
+        <org.eventb.core.poPredicate name="DANGEROUS_FRAGMENU" org.eventb.core.predicate="partition(STATE,{PENDING},{VALID},{REJECTED})" org.eventb.core.source="/v5.5/M0_Init_Context.buc|org.eventb.core.contextFile#M0_Init_Context|org.eventb.core.axiom#_dqa4az5mEfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poPredicate name="DANGEROUS_FRAGMENV" org.eventb.core.predicate="partition(OPERATOR,{LIKE},{BETWEEN},{IN},{EQ})" org.eventb.core.source="/v5.5/M0_Init_Context.buc|org.eventb.core.contextFile#M0_Init_Context|org.eventb.core.axiom#_dqbfcD5mEfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poPredicate name="DANGEROUS_FRAGMENW" org.eventb.core.predicate="partition(JOIN_TYPE,{LEFT},{RIGHT},{INNER})" org.eventb.core.source="/v5.5/M0_Init_Context.buc|org.eventb.core.contextFile#M0_Init_Context|org.eventb.core.axiom#_dqbfcT5mEfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poPredicate name="DANGEROUS_FRAGMENX" org.eventb.core.predicate="partition(INSTRUCTIONS,{SELECT},{INSERT})" org.eventb.core.source="/v5.5/M0_Init_Context.buc|org.eventb.core.contextFile#M0_Init_Context|org.eventb.core.axiom#_zV1b8j5mEfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poPredicate name="DANGEROUS_FRAGMENY" org.eventb.core.predicate="partition(DANGEROUS_FRAGMENT,{OR11},{CHAR})" org.eventb.core.source="/v5.5/M0_Init_Context.buc|org.eventb.core.contextFile#M0_Init_Context|org.eventb.core.axiom#_NyVt8z59EfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poIdentifier name="USERS" org.eventb.core.type="ℙ(USERS)"/>
+        <org.eventb.core.poIdentifier name="QUERY_FRAGMENT" org.eventb.core.type="ℙ(QUERY_FRAGMENT)"/>
+        <org.eventb.core.poIdentifier name="query_type" org.eventb.core.type="INSTRUCTIONS"/>
+        <org.eventb.core.poIdentifier name="null_pattern" org.eventb.core.type="DANGEROUS_FRAGMENT"/>
+        <org.eventb.core.poIdentifier name="query_user" org.eventb.core.type="USERS"/>
+        <org.eventb.core.poIdentifier name="allowed_query_type" org.eventb.core.type="ℙ(INSTRUCTIONS)"/>
+        <org.eventb.core.poIdentifier name="mapper_query_dfragment" org.eventb.core.type="ℙ(QUERY_FRAGMENT×DANGEROUS_FRAGMENT)"/>
+        <org.eventb.core.poIdentifier name="query_segment" org.eventb.core.type="ℙ(QUERY_FRAGMENT)"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmenu" org.eventb.core.predicate="allowed_query_type⊆INSTRUCTIONS" org.eventb.core.source="/v5.5/M1_Query_Context.buc|org.eventb.core.contextFile#M1_Query_Context|org.eventb.core.axiom#_zH4c0C5-EfG-B6bMZKlLxA"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmenv" org.eventb.core.predicate="allowed_query_type≠(∅ ⦂ ℙ(INSTRUCTIONS))" org.eventb.core.source="/v5.5/M1_Query_Context.buc|org.eventb.core.contextFile#M1_Query_Context|org.eventb.core.axiom#_zH4c0S5-EfG-B6bMZKlLxA"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmenw" org.eventb.core.predicate="null_pattern∈DANGEROUS_FRAGMENT" org.eventb.core.source="/v5.5/M1_Query_Context.buc|org.eventb.core.contextFile#M1_Query_Context|org.eventb.core.axiom#_9ZMh0D5nEfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmenx" org.eventb.core.predicate="null_pattern∈DANGEROUS_FRAGMENT∧null_pattern∈DANGEROUS_FRAGMENT" org.eventb.core.source="/v5.5/M1_Query_Context.buc|org.eventb.core.contextFile#M1_Query_Context|org.eventb.core.axiom#_9ZMh0T5nEfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmeny" org.eventb.core.predicate="mapper_query_dfragment∈QUERY_FRAGMENT ↔ DANGEROUS_FRAGMENT" org.eventb.core.source="/v5.5/M1_Query_Context.buc|org.eventb.core.contextFile#M1_Query_Context|org.eventb.core.axiom#_3aHZoD56EfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmenz" org.eventb.core.predicate="query_user∈USERS" org.eventb.core.source="/v5.5/M1_Query_Context.buc|org.eventb.core.contextFile#M1_Query_Context|org.eventb.core.axiom#_zDtxMD5mEfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmen{" org.eventb.core.predicate="query_type∈INSTRUCTIONS" org.eventb.core.source="/v5.5/M1_Query_Context.buc|org.eventb.core.contextFile#M1_Query_Context|org.eventb.core.axiom#_cq_k8CdrEfGfWNIodzSCBw"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmen|" org.eventb.core.predicate="query_segment⊆QUERY_FRAGMENT" org.eventb.core.source="/v5.5/M1_Query_Context.buc|org.eventb.core.contextFile#M1_Query_Context|org.eventb.core.axiom#_h4lNkSj_EfGxYKonYDAW5g"/>
+        <org.eventb.core.poIdentifier name="SCHEMA" org.eventb.core.type="ℙ(SCHEMA)"/>
+        <org.eventb.core.poIdentifier name="COLUMN" org.eventb.core.type="ℙ(COLUMN)"/>
+        <org.eventb.core.poIdentifier name="TABLE" org.eventb.core.type="ℙ(TABLE)"/>
+        <org.eventb.core.poIdentifier name="allowed_columns" org.eventb.core.type="ℙ(COLUMN)"/>
+        <org.eventb.core.poIdentifier name="query_structure" org.eventb.core.type="ℙ(SCHEMA×TABLE×COLUMN)"/>
+        <org.eventb.core.poIdentifier name="allowed_schemas" org.eventb.core.type="ℙ(SCHEMA)"/>
+        <org.eventb.core.poIdentifier name="allowed_tables" org.eventb.core.type="ℙ(TABLE)"/>
+        <org.eventb.core.poIdentifier name="safe_structure" org.eventb.core.type="ℙ(SCHEMA×TABLE×COLUMN)"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmen}" org.eventb.core.predicate="allowed_schemas⊆SCHEMA" org.eventb.core.source="/v5.5/M2_Database_Context.buc|org.eventb.core.contextFile#M2_Database_Context|org.eventb.core.axiom#_9wA9tSduEfGfWNIodzSCBw"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmen~" org.eventb.core.predicate="allowed_tables⊆TABLE" org.eventb.core.source="/v5.5/M2_Database_Context.buc|org.eventb.core.contextFile#M2_Database_Context|org.eventb.core.axiom#_9wBkwCduEfGfWNIodzSCBw"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmeo'" org.eventb.core.predicate="allowed_columns⊆COLUMN" org.eventb.core.source="/v5.5/M2_Database_Context.buc|org.eventb.core.contextFile#M2_Database_Context|org.eventb.core.axiom#_9wBkwSduEfGfWNIodzSCBw"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmeo(" org.eventb.core.predicate="safe_structure⊆SCHEMA × TABLE × COLUMN" org.eventb.core.source="/v5.5/M2_Database_Context.buc|org.eventb.core.contextFile#M2_Database_Context|org.eventb.core.axiom#_CJxKUD5nEfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poPredicate name="mapper_query_dfragmeo)" org.eventb.core.predicate="query_structure⊆SCHEMA × TABLE × COLUMN" org.eventb.core.source="/v5.5/M2_Database_Context.buc|org.eventb.core.contextFile#M2_Database_Context|org.eventb.core.axiom#_LkLrUC3JEfGAj-AjQUivTg"/>
+        <org.eventb.core.poIdentifier name="QUERY_CONDITIONS" org.eventb.core.type="ℙ(QUERY_CONDITIONS)"/>
+        <org.eventb.core.poIdentifier name="METADATAS" org.eventb.core.type="ℙ(METADATAS)"/>
+        <org.eventb.core.poIdentifier name="fn_query_conds_val" org.eventb.core.type="ℙ(QUERY_CONDITIONS×METADATAS)"/>
+        <org.eventb.core.poIdentifier name="allow_conds_operators" org.eventb.core.type="ℙ(OPERATOR)"/>
+        <org.eventb.core.poIdentifier name="mapper_conditions_dangerous_fragment" org.eventb.core.type="ℙ(METADATAS×DANGEROUS_FRAGMENT)"/>
+        <org.eventb.core.poIdentifier name="fn_query_conds_op" org.eventb.core.type="ℙ(QUERY_CONDITIONS×OPERATOR)"/>
+        <org.eventb.core.poIdentifier name="fn_query_conds_col" org.eventb.core.type="ℙ(QUERY_CONDITIONS×(SCHEMA×TABLE×COLUMN))"/>
+        <org.eventb.core.poPredicate name="mapper_conditions_dangerous_fragmenu" org.eventb.core.predicate="allow_conds_operators⊆OPERATOR" org.eventb.core.source="/v5.5/M3_Conditions_Context.buc|org.eventb.core.contextFile#M3_Conditions_Context|org.eventb.core.axiom#_3vYRICeTEfGpr-k7h9NnKw"/>
+        <org.eventb.core.poPredicate name="mapper_conditions_dangerous_fragmenv" org.eventb.core.predicate="fn_query_conds_col∈QUERY_CONDITIONS → SCHEMA × TABLE × COLUMN" org.eventb.core.source="/v5.5/M3_Conditions_Context.buc|org.eventb.core.contextFile#M3_Conditions_Context|org.eventb.core.axiom#_VFOtUCjzEfGE6s4D4Ed5SQ"/>
+        <org.eventb.core.poPredicate name="mapper_conditions_dangerous_fragmenw" org.eventb.core.predicate="fn_query_conds_val∈QUERY_CONDITIONS → METADATAS" org.eventb.core.source="/v5.5/M3_Conditions_Context.buc|org.eventb.core.contextFile#M3_Conditions_Context|org.eventb.core.axiom#_FIElsCj2EfG-jdjuvxgN-w"/>
+        <org.eventb.core.poPredicate name="mapper_conditions_dangerous_fragmenx" org.eventb.core.predicate="fn_query_conds_op∈QUERY_CONDITIONS → OPERATOR" org.eventb.core.source="/v5.5/M3_Conditions_Context.buc|org.eventb.core.contextFile#M3_Conditions_Context|org.eventb.core.axiom#_VFOtUSjzEfGE6s4D4Ed5SQ"/>
+        <org.eventb.core.poPredicate name="mapper_conditions_dangerous_fragmeny" org.eventb.core.predicate="mapper_conditions_dangerous_fragment∈METADATAS ↔ DANGEROUS_FRAGMENT" org.eventb.core.source="/v5.5/M3_Conditions_Context.buc|org.eventb.core.contextFile#M3_Conditions_Context|org.eventb.core.axiom#__uU2Ej57EfGBkNnRVg_R5Q"/>
+        <org.eventb.core.poIdentifier name="QUERY_JOINS" org.eventb.core.type="ℙ(QUERY_JOINS)"/>
+        <org.eventb.core.poIdentifier name="allow_joins_types" org.eventb.core.type="ℙ(JOIN_TYPE)"/>
+        <org.eventb.core.poIdentifier name="fn_query_joins_type" org.eventb.core.type="ℙ(QUERY_JOINS×JOIN_TYPE)"/>
+        <org.eventb.core.poIdentifier name="allow_joins_operators" org.eventb.core.type="ℙ(OPERATOR)"/>
+        <org.eventb.core.poIdentifier name="fn_safe_joins" org.eventb.core.type="ℙ(SCHEMA×TABLE×COLUMN×(SCHEMA×TABLE×COLUMN))"/>
+        <org.eventb.core.poIdentifier name="fn_query_joins_left" org.eventb.core.type="ℙ(QUERY_JOINS×(SCHEMA×TABLE×COLUMN))"/>
+        <org.eventb.core.poIdentifier name="fn_query_joins_right" org.eventb.core.type="ℙ(QUERY_JOINS×(SCHEMA×TABLE×COLUMN))"/>
+        <org.eventb.core.poIdentifier name="fn_query_joins_op" org.eventb.core.type="ℙ(QUERY_JOINS×OPERATOR)"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="ALLHYP" org.eventb.core.parentSet="/v5.5/M4_Joins_Context.bpo|org.eventb.core.poFile#M4_Joins_Context|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="allow_joins_operators⊆OPERATOR" org.eventb.core.source="/v5.5/M4_Joins_Context.buc|org.eventb.core.contextFile#M4_Joins_Context|org.eventb.core.axiom#_AKOYsSejEfGJkvAtgibJPA"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="allow_joins_types⊆JOIN_TYPE" org.eventb.core.source="/v5.5/M4_Joins_Context.buc|org.eventb.core.contextFile#M4_Joins_Context|org.eventb.core.axiom#_AKOYsiejEfGJkvAtgibJPA"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="fn_safe_joins⊆allowed_schemas × allowed_tables × allowed_columns × (allowed_schemas × allowed_tables × allowed_columns)" org.eventb.core.source="/v5.5/M4_Joins_Context.buc|org.eventb.core.contextFile#M4_Joins_Context|org.eventb.core.axiom#_AKO_wCejEfGJkvAtgibJPA"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="fn_query_joins_type∈QUERY_JOINS → JOIN_TYPE" org.eventb.core.source="/v5.5/M4_Joins_Context.buc|org.eventb.core.contextFile#M4_Joins_Context|org.eventb.core.axiom#_L7e6kCjzEfGE6s4D4Ed5SQ"/>
+        <org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="fn_query_joins_op∈QUERY_JOINS → OPERATOR" org.eventb.core.source="/v5.5/M4_Joins_Context.buc|org.eventb.core.contextFile#M4_Joins_Context|org.eventb.core.axiom#_L7e6kSjzEfGE6s4D4Ed5SQ"/>
+        <org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="fn_query_joins_left∈QUERY_JOINS → SCHEMA × TABLE × COLUMN" org.eventb.core.source="/v5.5/M4_Joins_Context.buc|org.eventb.core.contextFile#M4_Joins_Context|org.eventb.core.axiom#_lugtIC5sEfGuwaioRYFjWA"/>
+        <org.eventb.core.poPredicate name="PRD6" org.eventb.core.predicate="fn_query_joins_right∈QUERY_JOINS → SCHEMA × TABLE × COLUMN" org.eventb.core.source="/v5.5/M4_Joins_Context.buc|org.eventb.core.contextFile#M4_Joins_Context|org.eventb.core.axiom#_luhUMC5sEfGuwaioRYFjWA"/>
+    </org.eventb.core.poPredicateSet>
+</org.eventb.core.poFile>
