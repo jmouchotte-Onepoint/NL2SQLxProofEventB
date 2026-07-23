@@ -38,6 +38,28 @@ It is designed to preserve structural and technical behavior for experimentation
 - Benchmark schema descriptors: benchmark/analyse/dico/schema
 - Backend DB seed and changelog: back/src/main/resources/db
 
+## Prerequisites
+
+To run the prototype end to end, make sure the following tools are available locally:
+
+- Docker with Docker Compose support
+- Python 3
+- `PyYAML` for the benchmark pipeline (`python3 -m pip install pyyaml`)
+
+Additional prerequisites for optional backend checks:
+
+- Java 21
+- Maven 3.9+
+
+Environment expectations:
+
+- the local ports `5433` (PostgreSQL) and `9080` (Keycloak) must be available
+- `./run.sh` is intended to be launched from the repository root in a Unix-like shell
+
+Optional for formal work on the Event-B models:
+
+- an Event-B toolchain such as Rodin if you want to inspect or discharge proof obligations from the `eventB` folder
+
 ## How To Run
 
 ### 1. Run the backend stack
