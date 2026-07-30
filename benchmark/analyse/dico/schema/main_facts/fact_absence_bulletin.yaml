@@ -1,0 +1,64 @@
+table: fact_absence_bulletin
+schema: main_facts
+description: Table de faits agrégée des absences par bulletin de paie et par salarié. Regroupe les totaux heures et jours absence par catégorie (maladie, maternité, paternité, accident, etc.) pour une période de paie donnée.
+columns:
+  - name: bulletin_id
+    type: uuid
+  - name: prod_salarie_id
+    type: uuid
+  - name: periode
+    type: date
+    gold: true
+  - name: salarie_id
+    type: uuid
+  - name: total_heures_absences
+    type: numeric
+  - name: total_jour_calendaires_absences
+    type: numeric
+  - name: total_jour_ouvrables_absences
+    type: numeric
+  - name: total_jour_ouvres_absences
+    type: numeric
+  - name: total_jour_travailles_absences
+    type: numeric
+  - name: nb_jour_absences
+    type: numeric
+  - name: nb_jours_calendaires_mal
+    type: numeric
+  - name: nb_jours_calendaires_mal_sans_carence
+    type: numeric
+  - name: nb_jours_calendaires_atv
+    type: numeric
+  - name: nb_jours_calendaires_map
+    type: numeric
+  - name: nb_jours_calendaires_atj
+    type: numeric
+  - name: nb_jours_calendaires_deuil
+    type: numeric
+  - name: nb_jours_calendaires_adoption
+    type: numeric
+  - name: nb_jours_calendaires_mat
+    type: numeric
+  - name: nb_jours_calendaires_pat
+    type: numeric
+  - name: nb_jours_calendaires_enceinte_et_dispensee
+    type: numeric
+  - name: nb_jours_calendaires_tps_therapeutique
+    type: numeric
+  - name: souscription_id
+    type: uuid
+  - name: _last_update
+    type: timestamp without time zone
+  - name: _deleted
+    type: timestamp without time zone
+joins:
+  - columns: salarie_id
+    source:
+      schema: main_facts
+      table: fact_contrat
+      columns: salarie_id
+  - columns: salarie_id
+    source:
+      schema: main_dimensions
+      table: dim_salarie
+      columns: salarie_id

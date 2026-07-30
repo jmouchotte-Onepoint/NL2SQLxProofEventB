@@ -1,0 +1,21 @@
+table: dim_conventions_collectives
+schema: main_dimensions
+description: Table de référence des conventions collectives nationales (CCN). Contient le code à 4 chiffres, le libellé officiel et la date de début de validité. Permet de gérer les versions successives d'une même CCN.
+columns:
+  - name: code
+    type: character varying
+  - name: libelle
+    type: character varying
+  - name: validity_start_date
+    type: date
+joins:  
+  - columns: code
+    source:
+      table: fact_contrat
+      schema: main_facts
+      columns: code_ccn
+  - columns: code
+    source:
+      schema: main_dimensions
+      table: dim_etablissement
+      columns: code_ccn_principale

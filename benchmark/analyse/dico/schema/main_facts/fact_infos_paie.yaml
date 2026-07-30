@@ -1,0 +1,60 @@
+table: fact_infos_paie
+schema: main_facts
+description: Table de faits centrale des informations de paie par bulletin. Contient les montants clés du bulletin (salaire brut, net imposable, net à payer, cotisations, prélèvement à la source) pour chaque salarié et chaque période.
+columns:
+  - name: bulletin_id
+    type: uuid
+  - name: prod_salarie_id
+    type: uuid
+  - name: periode
+    type: date
+    gold: true
+  - name: salarie_id
+    gold: true
+    type: uuid
+  - name: methode_paiement
+    type: character varying
+  - name: date_paiement
+    type: timestamp without time zone
+  - name: document_coffre_id
+    type: uuid
+  - name: document_coffre_date_depot
+    type: timestamp without time zone
+  - name: salaire_brut
+    type: numeric
+  - name: salaire_base
+    type: numeric
+  - name: montant_net_imposable
+    type: numeric
+  - name: montant_net_imposable_non_soumis_pas
+    type: numeric
+  - name: montant_net_imposable_soumis_pas
+    type: numeric
+  - name: net_a_payer_avant_pas
+    type: numeric
+  - name: net_a_payer
+    type: numeric
+  - name: net_a_payer_arret_et_ijss
+    type: numeric
+  - name: retenues_salariales_deductibles
+    type: numeric
+  - name: retenues_salariales_non_deductibles
+    type: numeric
+  - name: retenues_patronales
+    type: numeric
+  - name: brut_cotisable
+    type: numeric
+  - name: ir_pas
+    type: numeric
+  - name: souscription_id
+    type: uuid
+  - name: _last_update
+    type: timestamp without time zone
+  - name: _deleted
+    type: timestamp without time zone
+joins:
+  - columns: salarie_id
+    source:
+      schema: main_facts
+      table: fact_contrat
+      columns: salarie_id

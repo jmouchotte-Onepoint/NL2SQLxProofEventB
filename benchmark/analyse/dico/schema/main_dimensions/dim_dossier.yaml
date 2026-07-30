@@ -1,0 +1,51 @@
+table: dim_dossier
+schema: main_dimensions
+description: Table représentant le dossier employeur géré par une agence. Regroupe les informations légales et administratives entreprise (raison sociale, siren, forme juridique, agence responsable)
+gold: true
+columns:
+  - name: dossier_id
+    type: uuid
+  - name: situation_dossier_id
+    type: uuid
+  - name: agence_id
+    type: uuid
+  - name: nom_agence
+    type: character varying
+  - name: gp_responsable_id
+    type: uuid
+  - name: employeur_id
+    type: uuid
+  - name: date_creation
+    type: date
+  - name: etat_dossier
+    type: character varying
+  - name: forme_juridique
+    type: text
+  - name: code_forme_juridique
+    type: character varying
+  - name: libelle_forme_juridique
+    type: character varying
+  - name: numero
+    type: character varying
+  - name: raison_sociale
+    type: character varying
+  - name: siren
+    type: character varying
+  - name: statut_creation
+    type: character varying
+  - name: souscription_id
+    type: uuid
+  - name: _valid_from
+    type: date
+  - name: _valid_to
+    type: date
+  - name: _deleted
+    type: timestamp without time zone
+  - name: _last_update
+    type: timestamp without time zone
+joins:    
+  - columns: code_forme_juridique
+    source:
+      schema: main_dimensions
+      table: dim_forme_juridique
+      columns: code

@@ -1,0 +1,24 @@
+table: dim_contact
+schema: main_dimensions
+description: Table des contacts associés à une entité (salarié, employeur). Contient les informations de joignabilité (nom, prénom, téléphone, email) et le rôle du contact dans le contexte de la souscription.
+columns:
+  - name: id
+    type: uuid
+  - name: nom
+    type: character varying
+  - name: prenom
+    type: character varying
+  - name: nom_naissance
+    type: character varying
+  - name: telephone
+    type: character varying
+  - name: email
+    type: character varying
+  - name: role
+    type: character varying
+  - name: souscription_id
+    type: uuid
+  - name: _deleted
+    type: timestamp without time zone
+  - name: _last_update
+    type: timestamp without time zone

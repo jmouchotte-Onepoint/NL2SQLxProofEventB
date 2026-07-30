@@ -36,21 +36,19 @@ class TableBuilder:
         dfTracker: Dict[str, set] = defaultdict(set)
         tableNgramTf: Dict[str, Dict[str, float]] = defaultdict(lambda: defaultdict(float))
         # Construction de la Map   
-        for schemaName, listTable in dicoEntry.items():
-            for tableName, tableData in listTable.items():
-                description = tableData[SQL.DESCRIPTION.value]
-                nGramTableKey = f"{schemaName}.{tableName}"
-                # Ajout des colonnes pour les goldTable (les plus utilisées & pertinentes)
-                if tableData.get(SQL.GOLD.value, False) is True: 
-                    for colonne in tableData[SQL.COLONNES.value]:
-                        if 'character' in colonne[SQL.TYPE.value]:
-                            description += " " + colonne[SQL.NAME.value].replace("_", " ")
-                # Association & Count des tokens / table
-                ngrams = NGramPreprocessor.getKeywordsFromNGrams(description)
-                for token in ngrams:
-                    tableNgramTf[nGramTableKey][token] += 1
-                for token in set(ngrams):
-                    dfTracker[token].add(nGramTableKey)
+        for tableSchemaName, tableData in dicoEntry.items():
+            description = tableData[SQL.DESCRIPTION.value]
+            # Ajout des colonnes pour les goldTable (les plus utilisées & pertinentes)
+            if tableData.get(SQL.GOLD.value, False) is True: 
+                for colonneName, colonneData in tableData[SQL.COLONNES.value].items():
+                    if 'character' in colonneData[SQL.TYPE.value]:
+                        description += " " + colonneName.replace("_", " ")
+            # Association & Count des tokens / table
+            ngrams = NGramPreprocessor.getKeywordsFromNGrams(description)
+            for token in ngrams:
+                tableNgramTf[tableSchemaName][token] += 1
+            for token in set(ngrams):
+                dfTracker[token].add(tableSchemaName)
     
         if debug: 
             print(f"[build] {len(tableNgramTf)} tables indexées")

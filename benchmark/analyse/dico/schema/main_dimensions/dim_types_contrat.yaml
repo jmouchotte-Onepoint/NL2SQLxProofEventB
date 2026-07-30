@@ -1,0 +1,14 @@
+schema: main_dimensions
+table: dim_types_contrat
+description: Table de référence listant les types de contrats de travail. Chaque entrée associe un code à 2 chiffres à son libellé métier. Utilisée en jointure depuis fact_contrat via code_type_contrat.
+columns:
+  - name: code
+    type: character varying
+  - name: libelle
+    type: character varying
+joins:
+  - columns: code
+    source:
+      schema: main_facts
+      table: fact_contrat
+      columns: code_type_contrat

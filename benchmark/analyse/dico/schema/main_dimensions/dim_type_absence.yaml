@@ -1,0 +1,28 @@
+table: dim_type_absence
+schema: main_dimensions
+description: Table de référence des types absence. Contient les règles de gestion associées à chaque type (maintien salaire, pénalisation RTT/congés/ancienneté, comptage en temps effectif).
+columns:
+  - name: code
+    type: character varying
+  - name: libelle
+    type: character varying
+  - name: categorie
+    type: character varying
+  - name: maintien_salaire
+    type: numeric
+  - name: penalisation_rtt
+    type: boolean
+  - name: penalisation_conge
+    type: boolean
+  - name: penalisation_anciennete
+    type: boolean
+  - name: apparition_intitule_absence_bp
+    type: boolean
+  - name: temps_travail_effectif_heures_travailles
+    type: boolean
+joins:
+  - columns: code
+    source:
+      schema: main_facts
+      table: fact_absence
+      columns: code_absence

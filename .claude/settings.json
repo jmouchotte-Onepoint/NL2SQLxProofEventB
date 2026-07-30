@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn -q test -Dtest=ValidationControllerIntegrationTest -DargLine=\"-Dlogging.level.org.springframework.security=DEBUG -Dlogging.level.generic.project.app=DEBUG\")"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+un,une,le,la,les,ce,cet,cette,ces,du,de,des,au,aux,il,elle,on,qui,que,quoi,
+se,ce,cela,ca,celui,celle,ceux,celles,son,sa,ses,leur,leurs,nos,vos,et,ou,mais,
+car,donc,or,ni,comme,avec,sans,pour,par,sur,dans,entre,sous,avant,ne,pas,non,si,qu,
+l,d,s,plus,moins,peu,beaucoup,chaque,plusieurs,seul,seuls,seule,seules,liste,filtre,
+table,champ,objet,valeur,element,resultat,info,donnee,identifiant,reference,statut,entite,
+ligne,colonne,obtenir,permettre,dire,associer,exister,contenir,apparaitre,prendre,terminer,gerer,
+remplir,renseigner,date,moment,jour,mois,annee,heure,debut

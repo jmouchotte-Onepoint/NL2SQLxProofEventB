@@ -1,0 +1,54 @@
+table: fact_presence_bulletin
+schema: main_facts
+description: Table de faits des éléments de présence et de temps de travail par bulletin de paie. Contient les heures théoriques, travaillées, supplémentaires, complémentaires et les jours travaillés par salarié et par période.
+columns:
+  - name: bulletin_id
+    type: uuid
+  - name: prod_salarie_id
+    type: uuid
+  - name: periode
+    type: date
+    gold: true
+  - name: salarie_id
+    gold: true
+    type: uuid
+  - name: heures_travaillees_theoriques
+    type: numeric
+  - name: heures_normales_travaillees
+    type: numeric
+  - name: heures_majorees_travaillees
+    type: numeric
+  - name: heures_supplementaires_remunerees_exonerees
+    type: numeric
+  - name: heures_complementaires_remunerees
+    type: numeric
+  - name: heures_remunerees
+    type: numeric
+  - name: nb_jours_travailles_theorique
+    type: numeric
+  - name: heures_totales_travaillees
+    type: numeric
+  - name: nb_jours_ticket_restaurant
+    type: numeric
+  - name: souscription_id
+    type: uuid
+  - name: _last_update
+    type: timestamp without time zone
+  - name: _deleted
+    type: timestamp without time zone
+joins:
+  - columns: salarie_id
+    source:
+      schema: main_facts
+      table: fact_contrat
+      columns: salarie_id
+  - columns: salarie_id
+    source:
+      schema: main_dimensions
+      table: dim_salarie
+      columns: salarie_id
+  - columns: salarie_id
+    source:
+      table: fact_absence_bulletin
+      schema: main_facts
+      columns: salarie_id

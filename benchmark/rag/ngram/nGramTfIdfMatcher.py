@@ -1,19 +1,20 @@
 from collections import defaultdict
 from typing import Dict, List, Tuple
 from rag.ngram.nGramPreprocessor import NGramPreprocessor
-import math
+import math, json
 
 class NGramTfIdfMatcher():
 
     def __init__(self): 
-        self.NbTables = 26
+        self.NbElements = 26
+        self.isbuilt = False
         self.ngramDf: Dict[str, int] = defaultdict(int)
         self.tableVectors: Dict[str, Dict[str, float]] = {}
         self.tableNorms: Dict[str, float] = {}
 
     # Construction du NGramm
-    def build(self, tableNgramTf: Dict[str, Dict[str, float]], dfTracker: Dict[str, set]):
-        self.NbTables = len(tableNgramTf)
+    def build(self, tableNgramTf: Dict[str, Dict[str, float]], dfTracker: Dict[str, set], prefix: str=""):
+        self.NbElements = len(tableNgramTf)
         # Calcule Fréquence d'apaprition de chaque mot pour toute les tables
         for token, tables_set in dfTracker.items():
             self.ngramDf[token] = len(tables_set)
@@ -22,12 +23,12 @@ class NGramTfIdfMatcher():
             tfidf: Dict[str, float] = {}
             for token, tf in tfDict.items():
                 df = self.ngramDf.get(token, 1)
-                idf = math.log((self.NbTables + 1) / (df + 1)) + 1  # IDF lissé
+                idf = math.log((self.NbElements + 1) / (df + 1)) + 1  # IDF lissé
                 tfidf[token] = tf * idf
             # Norme L2
             norm = math.sqrt(sum(v * v for v in tfidf.values()))
-            self.tableVectors[keyword] = tfidf
-            self.tableNorms[keyword] = norm if norm > 0 else 1.0
+            self.tableVectors[prefix + keyword] = tfidf
+            self.tableNorms[prefix + keyword] = norm if norm > 0 else 1.0
         self.isbuilt = True
         #print(f"[build] Index TF-IDF construit — {sum(len(v) for v in self.tableVectors.values())} entrées N-gram au total")
         return self
@@ -53,7 +54,7 @@ class NGramTfIdfMatcher():
                 if debug: 
                     print("KO", len(self.ngramDf))            
                 continue
-            idf = math.log((self.NbTables + 1) / (df + 1)) + 1
+            idf = math.log((self.NbElements + 1) / (df + 1)) + 1
             self.questionTfIdf[token] = tf * idf
 
         self.questionNorm = math.sqrt(sum(v * v for v in self.questionTfIdf.values()))
@@ -84,3 +85,41 @@ class NGramTfIdfMatcher():
     def topNgramsForTable(self, key: str, top_n: int = 20) -> List[Tuple[str, float]]:
         vec = self.tableVectors.get(key, {})
         return sorted(vec.items(), key=lambda x: x[1], reverse=True)[:top_n]
+
+    def export(self, path: str):
+        if not self.isbuilt:
+            raise RuntimeError("Appelez build() avant export()")
+        data = {
+            "nbElements": self.NbElements,
+            "ngramDf": dict(self.ngramDf),
+            "tableVectors": {k: dict(v) for k, v in self.tableVectors.items()},
+            "tableNorms": self.tableNorms,
+        }
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+
+    @staticmethod
+    def exportAll(matchers: Dict[str, "NGramTfIdfMatcher"], path: str):
+        data = {
+            key: {
+                "nbElements": matcher.NbElements,
+                "ngramDf": dict(matcher.ngramDf),
+                "tableVectors": {k: dict(v) for k, v in matcher.tableVectors.items()},
+                "tableNorms": matcher.tableNorms,
+            }
+            for key, matcher in matchers.items()
+        }
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+
+    @classmethod
+    def load(cls, path: str) -> "NGramTfIdfMatcher":
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        instance = cls()
+        instance.NbElements = data["nbElements"]
+        instance.ngramDf = defaultdict(int, data["ngramDf"])
+        instance.tableVectors = data["tableVectors"]
+        instance.tableNorms = data["tableNorms"]
+        instance.isbuilt = True
+        return instance

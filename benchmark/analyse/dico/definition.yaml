@@ -1,16 +1,90 @@
-contrat_id: Identifiant technique du contrat
-salarie_id: Identifiant technique du salarie
-taux_travail_mensuel: Taux mensuel de travail en pourcentage
-_deleted: Indicateur de suppression logique
-date_fin_previsionnelle: Date de fin previsionnelle du contrat
-matricule: Matricule technique du salarie
-prenom: Prenom du salarie
-nom: Nom du salarie
-etablissement_id: Identifiant technique de l etablissement
-etablissement_rattachement_id: Identifiant de l etablissement rattache au contrat
-siret: Identifiant SIRET anonymise
-nom_etablissement: Nom anonymise de l etablissement
-code: Code de reference
-code_family: Famille de code de reference
-libelle: Libelle metier anonymise
-code_type_contrat: Code du type de contrat
+# Colonnes techniques / métadonnées
+id: Identifiant unique enregistrement (clé primaire UUID)
+_deleted: Timestamp de suppression logique de enregistrement Si renseigné, la ligne est considérée comme supprimée mais conservée en base pour lhistorique
+_last_update: Timestamp de la dernière mise à jour de enregistrement Utilisé pour le suivi des modifications et la synchronisation des données
+bulletin_id: Identifiant unique du bulletin de paie auquel est rattaché enregistrement
+periode: Mois de paie concerné par enregistrement, exprimé au premier jour du mois
+version: Numéro de version de enregistrement, utilisé pour la gestion des mises à jour successives
+code: Code à 2 ou 3 chiffres identifiant représentant une catégorie ou une valeur de référence Sert de clé de liaison entre les tables
+nom: Nom descriptif associé à un identifiant
+
+# Dimensions de référence (code/libelle pattern)
+code_type_contrat: Code à 2 chiffres identifiant un type de contrat de travail
+code_nature_contrat: Code à 2 chiffres identifiant la nature juridique du contrat
+code_unite_mesure_quotite_travail: Code à 2 chiffres représentant unité de mesure du temps de travail
+code_ccn: Code à 4 chiffres identifiant une convention collective nationale (CCN)
+libelle: Description textuelle lisible associée à un code de référence Représente la signification métier de la valeur codifiée
+validity_start_date: Date à partir de laquelle une convention collective est applicable Permet de gérer les versions successives dune même CCN
+
+# Salarié
+salarie_id: Identifiant unique du salarié
+nom_naissance: Nom de naissance du salarié, pouvant différer du nom usuel en cas de mariage
+prenom: Prénom du salarié
+nationalite: Nationalité du salarié
+sexe: Sexe du salarié
+date_naissance: Date de naissance du salarié, utilisée notamment pour le calcul de âge et les déclarations sociales
+age: Âge du salarié en années entières, calculé à partir de la date de naissance
+numero_secu: Numéro de sécurité sociale (NIR) du salarié sur 15 chiffres Identifiant officiel pour les déclarations sociales
+adresse: Adresse principale du domicile du salarié (numéro et rue)
+complement_adresse: Informations complémentaires à adresse du domicile (bâtiment, étage, lieu-dit, etc)
+code_postal: Code postal du domicile ou établissement
+ville: Ville du domicile du salarié ou de localisation établissement
+pays: Pays du domicile du salarié
+telephone: Numéro de téléphone principal du salarié
+email: Adresse email personnelle ou professionnelle du salarié
+matricule: Identifiant interne attribué au salarié dans le système de gestion Distinct du salarie_id, il peut suivre une convention de nommage propre employeur
+situation_familiale: Situation familiale déclarée du salarié
+type_titre_sejour: Type de titre de séjour pour les salariés étrangers Vide si non applicable
+souscription_id: Identifiant de la souscription associée à entité (salarié, établissement ou contrat)
+
+# Dossier (employeur)
+dossier_id: Identifiant d'un dossier employeur et un établissement d'une entreprise
+nom_agence: Nom agence de gestion sociale responsable du dossier employeur
+gp_responsable_id: Identifiant du gestionnaire de paie responsable du dossier
+employeur_id: Identifiant unique employeur au sein du système
+forme_juridique: Forme juridique employeur
+code_forme_juridique: Code court identifiant la forme juridique de employeur
+libelle_forme_juridique: Libellé complet de la forme juridique de employeur
+statut_creation: Identifiant de la souscription liée à la création du dossier Représente état initial du dossier lors de son ouverture
+numero: Numéro unique identifiant le dossier, utilisé comme référence métier visible
+raison_sociale: Dénomination entreprise / raison sociale enregistrée au registre du commerce
+situation_dossier_id: Identifiant représentant état courant du dossier
+agence_id: Identifiant de agence gestionnaire
+
+# Établissement
+etablissement_id: Identifiant unique de établissement
+nom_etablissement: Nom commercial ou dénomination de établissement
+siren: Numéro de siren pour les entreprises
+siret: Numéro SIRET établissement sur 14 chiffres (SIREN 9 chiffres + NIC 5 chiffres) Identifiant légal unique établissement
+code_pays: Code pays au format sur 2 lettres
+regime_ss: Régime de sécurité sociale applicable à établissement
+code_secteur_activite: Code NAF/APE de établissement sur 4 chiffres + 1 lettre, attribué par INSEE pour identifier le secteur activité principal
+libelle_secteur_activite: Libellé officiel du secteur activité correspondant au code NAF établissement
+code_ccn_principale: Code à 4 chiffres de la convention collective nationale principale applicable établissement
+code_ccn_autre: Code à 4 chiffres de la convention collective applicables, lorsqu une CCN principale ne couvre pas ensemble des salariés
+mode_reglement_salaires: Mode de paiement des salaires utilisé par établissement
+
+# Contrat
+contrat_id: Identifiant unique du contrat de travail
+numero_contrat: Numéro unique du contrat de travail, utilisé comme référence métier visible
+date_debut_contrat: Date entrée en vigueur du contrat de travail
+date_fin_previsionnelle: Date de fin initialement prévue du contrat, pertinente notamment pour les CDD
+date_fin_contrat: Date de fin effective du contrat, pouvant différer de la date prévisionnelle
+etablissement_rattachement_id: Identifiant établissement auquel le salarié est administrativement rattaché pour exécution de son contrat
+salaire_base_mensuel: Montant brut mensuel de base prévu au contrat, hors primes et éléments variables
+libelle_emploi: Intitulé du poste occupé par le salarié tel que défini dans le contrat de travail
+taux_travail_mensuel: Taux de travail d'un salarié (taux pleins, temps partielle)
+
+# Organismes complémentaires
+contrat_salarie_id: Identifiant du contrat de travail auquel est rattaché organisme complémentaire
+nom_contrat: Nom commercial du contrat de protection sociale souscrit (mutuelle, prévoyance, retraite)
+type_contrat_organisme: Catégorie du contrat de protection sociale
+ref_contrat: Référence alphanumérique unique du contrat de protection sociale auprès organisme assureur
+nom_organisme: Nom organisme assureur ou de protection sociale (mutuelle, institution de prévoyance, caisse de retraite)
+type_organisme: Catégorie organisme assureur
+type_contrat: Type contrat de travail (organisme, apprentissage, cdi, cdd)
+code_unite_temps_travail: Code à 2 chiffres de l'unité de mesure du temps de travail (heure, journée, forfait jour, forfait heure, pige, vacation, etc)
+
+# Fact Absence
+periode_debut: Date de début des abscences des salariés absents en contrat
+nb_jours_calendaires: Nombre de jour calendaires des absences des salariés absents

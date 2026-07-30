@@ -1,14 +1,1324 @@
+# 100 requêtes SQL avec descriptions en langage naturel enrichi (expressions temporelles)
+# Tables couvertes : toutes les tables fact_ et dim_ du schéma RH/Paie
+
+# ──────────────────────────────────────────────────────────────
+# BLOC 1 — fact_contrat + dim_salarie + dim_etablissement
+# ──────────────────────────────────────────────────────────────
+
 - questionId: 0
-  questions: >
-    Retrieve active apprenticeship contracts and show employee identity fields.
+  questions: "quels salariés ont un contrat actif en ce moment dans chaque établissement"
   sql: |-
-    select distinct
-      ds.matricule,
-      ds.prenom,
-      ds.nom
-    from main_facts.fact_contrat fc
-    join ref_data.ref_code_type_contrat rct on rct.code = fc.code_type_contrat
-    join core_dimensions.dim_salarie ds on ds.salarie_id = fc.salarie_id
-    where rct.code_family = 'CONTRAT_TYPE'
-    and lower(rct.libelle) like lower('%apprentissage%')
-    and fc._deleted is null;
+    SELECT
+        de.nom_etablissement, de.siret,
+        ds.matricule, ds.nom, ds.prenom,
+        dtc.libelle AS type_contrat,
+        fc.date_debut_contrat,
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fc.salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    JOIN main_dimensions.dim_types_contrat dtc ON dtc.code = fc.code_type_contrat
+    WHERE fc._deleted IS NULL
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat > CURRENT_DATE)
+    ORDER BY de.nom_etablissement, ds.nom;
+
+- questionId: 1
+  questions: "combien de contrats actifs aujourd'hui par établissement"
+  sql: |-
+    SELECT
+        de.nom_etablissement, de.siret,
+        COUNT(fc.contrat_id) AS nb_contrats_actifs
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE fc._deleted IS NULL
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat > CURRENT_DATE)
+    GROUP BY de.etablissement_id, de.nom_etablissement, de.siret
+    ORDER BY nb_contrats_actifs DESC;
+
+- questionId: 2
+  questions: "quels contrats des salariés ont débuté au cours des 30 derniers jours"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        fc.date_debut_contrat,
+        dtc.libelle AS type_contrat,
+        de.nom_etablissement
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fc.salarie_id
+    JOIN main_dimensions.dim_types_contrat dtc ON dtc.code = fc.code_type_contrat
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE fc._deleted IS NULL
+      AND fc.date_debut_contrat >= CURRENT_DATE - INTERVAL '30 days'
+    ORDER BY fc.date_debut_contrat DESC;
+
+- questionId: 3
+  questions: "quels contrats se sont terminés ce trimestre avec leur motif de rupture des salariés"
+  sql: |-
+    SELECT
+        ds.nom, ds.prenom,
+        fc.date_fin_contrat,
+        dmfc.libelle AS motif_fin,
+        de.nom_etablissement
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fc.salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    LEFT JOIN main_dimensions.dim_motifs_fin_contrat dmfc ON dmfc.code = fc.code_motif_fin_contrat
+    WHERE fc._deleted IS NULL
+      AND fc.date_fin_contrat >= DATE_TRUNC('quarter', CURRENT_DATE)
+      AND fc.date_fin_contrat < CURRENT_DATE
+    ORDER BY fc.date_fin_contrat;
+
+- questionId: 4
+  questions: "salariés en CDI depuis plus de 5 ans encore en poste aujourd'hui"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        fc.date_debut_contrat,
+        AGE(CURRENT_DATE, fc.date_debut_contrat) AS anciennete,
+        de.nom_etablissement
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fc.salarie_id
+    JOIN main_dimensions.dim_types_contrat dtc ON dtc.code = fc.code_type_contrat
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE fc._deleted IS NULL
+      AND LOWER(dtc.libelle) ILIKE '%cdi%'
+      AND fc.date_debut_contrat <= CURRENT_DATE - INTERVAL '5 years'
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat > CURRENT_DATE)
+    ORDER BY fc.date_debut_contrat;
+
+- questionId: 5
+  questions: "quels contrats de salariés arrivent à échéance dans les 3 prochains mois"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        dtc.libelle AS type_contrat,
+        fc.date_debut_contrat,
+        COALESCE(fc.date_fin_contrat, fc.date_fin_previsionnelle) AS date_fin,
+        de.nom_etablissement
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fc.salarie_id
+    JOIN main_dimensions.dim_types_contrat dtc ON dtc.code = fc.code_type_contrat
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE fc._deleted IS NULL
+      AND COALESCE(fc.date_fin_contrat, fc.date_fin_previsionnelle)
+          BETWEEN CURRENT_DATE AND CURRENT_DATE + INTERVAL '3 months'
+    ORDER BY date_fin;
+
+- questionId: 6
+  questions: "contrats CDD actifs en ce moment avec leur date de fin prévisionnelle"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        fc.date_debut_contrat,
+        fc.date_fin_previsionnelle,
+        fc.duree_contrat_jour,
+        de.nom_etablissement
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fc.salarie_id
+    JOIN main_dimensions.dim_types_contrat dtc ON dtc.code = fc.code_type_contrat
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE fc._deleted IS NULL
+      AND LOWER(dtc.libelle) ILIKE '%cdd%'
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat >= CURRENT_DATE)
+    ORDER BY fc.date_fin_previsionnelle;
+
+- questionId: 7
+  questions: "contrats d'apprentissage se terminant ce mois-ci"
+  sql: |-
+    SELECT DISTINCT
+        de.nom_etablissement, de.siret,
+        ds.matricule, ds.prenom, ds.nom,
+        fc.date_debut_contrat,
+        COALESCE(fc.date_fin_contrat, fc.date_fin_previsionnelle) AS date_fin_effective
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_types_contrat dtc ON dtc.code = fc.code_type_contrat
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fc.salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE fc._deleted IS NULL
+      AND LOWER(dtc.libelle) ILIKE '%apprentissage%'
+      AND EXTRACT('MONTH' FROM COALESCE(fc.date_fin_contrat, fc.date_fin_previsionnelle)) = EXTRACT('MONTH' FROM NOW())
+      AND EXTRACT('YEAR' FROM COALESCE(fc.date_fin_contrat, fc.date_fin_previsionnelle)) = EXTRACT('YEAR' FROM NOW());
+
+- questionId: 8
+  questions: "contrats de stage en cours à la date d'aujourd'hui par établissement"
+  sql: |-
+    SELECT
+        de.nom_etablissement,
+        ds.nom, ds.prenom,
+        fc.date_debut_contrat,
+        fc.date_fin_previsionnelle
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fc.salarie_id
+    JOIN main_dimensions.dim_types_contrat dtc ON dtc.code = fc.code_type_contrat
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE fc._deleted IS NULL
+      AND LOWER(dtc.libelle) ILIKE '%stage%'
+      AND fc.date_debut_contrat <= CURRENT_DATE
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat >= CURRENT_DATE)
+    ORDER BY de.nom_etablissement, fc.date_fin_previsionnelle;
+
+- questionId: 9
+  questions: "masse salariale contractuelle du mois en cours par type de contrat"
+  sql: |-
+    SELECT
+        dtc.libelle AS type_contrat,
+        COUNT(DISTINCT fc.salarie_id) AS nb_salaries,
+        SUM(fc.salaire_base_mensuel) AS masse_salariale_ce_mois
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_types_contrat dtc ON dtc.code = fc.code_type_contrat
+    WHERE fc._deleted IS NULL
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat > CURRENT_DATE)
+      AND fc.salaire_base_mensuel IS NOT NULL
+    GROUP BY dtc.libelle
+    ORDER BY masse_salariale_ce_mois DESC;
+
+# ──────────────────────────────────────────────────────────────
+# BLOC 2 — fact_absence + dim_type_absence
+# ──────────────────────────────────────────────────────────────
+
+- questionId: 10
+  questions: "nombre de jours d'absence par type d'absence depuis le début de cette année"
+  sql: |-
+    SELECT
+        dta.libelle AS type_absence,
+        COUNT(fa.id) AS nb_occurrences,
+        SUM(fa.nb_jours_calendaires) AS total_jours
+    FROM main_facts.fact_absence fa
+    JOIN main_dimensions.dim_type_absence dta ON dta.code = fa.code_absence
+    WHERE fa.periode_debut >= DATE_TRUNC('year', CURRENT_DATE)
+    GROUP BY dta.libelle
+    ORDER BY total_jours DESC;
+
+- questionId: 11
+  questions: "quels salariés sont actuellement en absence à ce jour"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        dta.libelle AS type_absence,
+        fa.periode_debut,
+        fa.periode_fin,
+        fa.nb_jours_calendaires
+    FROM main_facts.fact_absence fa
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fa.salarie_id
+    JOIN main_dimensions.dim_type_absence dta ON dta.code = fa.code_absence
+    WHERE fa.periode_debut <= CURRENT_DATE
+      AND (fa.periode_fin IS NULL OR fa.periode_fin >= CURRENT_DATE)
+    ORDER BY fa.periode_debut;
+
+- questionId: 12
+  questions: "combien de salariés absents ce mois par établissement"
+  sql: |-
+    SELECT
+        de.nom_etablissement,
+        COUNT(DISTINCT fa.salarie_id) AS nb_salaries_absents,
+        SUM(fa.nb_jours_calendaires) AS total_jours_absence_ce_mois
+    FROM main_facts.fact_absence fa
+    JOIN main_facts.fact_contrat fc ON fc.salarie_id = fa.salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE fc._deleted IS NULL
+      AND fa.periode_debut >= DATE_TRUNC('month', CURRENT_DATE)
+      AND fa.periode_debut < DATE_TRUNC('month', CURRENT_DATE) + INTERVAL '1 month'
+    GROUP BY de.nom_etablissement
+    ORDER BY total_jours_absence_ce_mois DESC;
+
+- questionId: 13
+  questions: "évolution mensuelle des absences maladie sur les 12 derniers mois"
+  sql: |-
+    SELECT
+        TO_CHAR(DATE_TRUNC('month', fa.periode_debut), 'YYYY-MM') AS mois,
+        COUNT(fa.id) AS nb_absences,
+        SUM(fa.nb_jours_calendaires) AS total_jours
+    FROM main_facts.fact_absence fa
+    JOIN main_dimensions.dim_type_absence dta ON dta.code = fa.code_absence
+    WHERE fa.periode_debut >= CURRENT_DATE - INTERVAL '12 months'
+      AND dta.libelle ILIKE '%maladie%'
+    GROUP BY DATE_TRUNC('month', fa.periode_debut)
+    ORDER BY mois;
+
+- questionId: 14
+  questions: "salariés avec plus de 5 absences distinctes depuis janvier de cette année"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        COUNT(fa.id) AS nb_absences,
+        SUM(fa.nb_jours_calendaires) AS total_jours
+    FROM main_facts.fact_absence fa
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fa.salarie_id
+    WHERE fa.periode_debut >= DATE_TRUNC('year', CURRENT_DATE)
+    GROUP BY ds.salarie_id, ds.matricule, ds.nom, ds.prenom
+    HAVING COUNT(fa.id) > 5
+    ORDER BY nb_absences DESC;
+
+- questionId: 15
+  questions: "salariés en arrêt maladie de longue durée supérieure à 30 jours"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        fa.periode_debut, fa.periode_fin,
+        fa.nb_jours_calendaires,
+        dta.libelle AS type_absence
+    FROM main_facts.fact_absence fa
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fa.salarie_id
+    JOIN main_dimensions.dim_type_absence dta ON dta.code = fa.code_absence
+    WHERE dta.libelle ILIKE '%maladie%'
+      AND fa.nb_jours_calendaires > 30
+    ORDER BY fa.nb_jours_calendaires DESC;
+
+- questionId: 16
+  questions: "durée moyenne des absences par type sur l'année en cours"
+  sql: |-
+    SELECT
+        dta.libelle AS type_absence,
+        COUNT(fa.id) AS nb_occurrences,
+        ROUND(AVG(fa.nb_jours_calendaires), 1) AS duree_moyenne_jours,
+        MAX(fa.nb_jours_calendaires) AS duree_max_jours
+    FROM main_facts.fact_absence fa
+    JOIN main_dimensions.dim_type_absence dta ON dta.code = fa.code_absence
+    WHERE fa.periode_debut >= DATE_TRUNC('year', CURRENT_DATE)
+    GROUP BY dta.libelle
+    ORDER BY duree_moyenne_jours DESC;
+
+- questionId: 17
+  questions: "top 10 des salariés avec le plus de jours d'absence depuis le début de l'année"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        COUNT(fa.id) AS nb_absences,
+        SUM(fa.nb_jours_calendaires) AS total_jours
+    FROM main_facts.fact_absence fa
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fa.salarie_id
+    WHERE fa.periode_debut >= DATE_TRUNC('year', CURRENT_DATE)
+    GROUP BY ds.salarie_id, ds.matricule, ds.nom, ds.prenom
+    ORDER BY total_jours DESC
+    LIMIT 10;
+
+- questionId: 18
+  questions: "salariés sans aucune absence enregistrée depuis le 1er janvier"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        de.nom_etablissement,
+        fc.date_debut_contrat
+    FROM main_dimensions.dim_salarie ds
+    JOIN main_facts.fact_contrat fc ON fc.salarie_id = ds.salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE ds._deleted IS NULL
+      AND fc._deleted IS NULL
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat >= CURRENT_DATE)
+      AND NOT EXISTS (
+          SELECT 1 FROM main_facts.fact_absence fa
+          WHERE fa.salarie_id = ds.salarie_id
+            AND fa.periode_debut >= DATE_TRUNC('year', CURRENT_DATE)
+      )
+    ORDER BY ds.nom;
+
+- questionId: 19
+  questions: "absences de maternité et paternité encore en cours aujourd'hui"
+  sql: |-
+    SELECT
+        ds.nom, ds.prenom, ds.sexe,
+        dta.libelle AS type_absence,
+        fa.periode_debut, fa.periode_fin,
+        fa.nb_jours_calendaires
+    FROM main_facts.fact_absence fa
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fa.salarie_id
+    JOIN main_dimensions.dim_type_absence dta ON dta.code = fa.code_absence
+    WHERE (dta.libelle ILIKE '%maternité%' OR dta.libelle ILIKE '%paternité%')
+      AND fa.periode_debut <= CURRENT_DATE
+      AND (fa.periode_fin IS NULL OR fa.periode_fin >= CURRENT_DATE)
+    ORDER BY fa.periode_debut;
+
+# ──────────────────────────────────────────────────────────────
+# BLOC 3 — fact_infos_paie
+# ──────────────────────────────────────────────────────────────
+
+- questionId: 20
+  questions: "bulletins de paie du mois dernier avec le net à payer de chaque salarié"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        fip.periode,
+        fip.salaire_brut,
+        fip.net_a_payer
+    FROM main_facts.fact_infos_paie fip
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fip.salarie_id
+    WHERE fip.periode = DATE_TRUNC('month', CURRENT_DATE - INTERVAL '1 month')
+    ORDER BY ds.nom;
+
+- questionId: 21
+  questions: "évolution du salaire brut moyen mois par mois cette année pour chaque salarié"
+  sql: |-
+    SELECT
+        TO_CHAR(fip.periode, 'YYYY-MM') AS mois,
+        ROUND(AVG(fip.salaire_brut), 2) AS salaire_brut_moyen,
+        COUNT(DISTINCT fip.salarie_id) AS nb_salaries
+    FROM main_facts.fact_infos_paie fip
+    WHERE fip.periode >= DATE_TRUNC('year', CURRENT_DATE)
+    GROUP BY fip.periode
+    ORDER BY fip.periode;
+
+- questionId: 22
+  questions: "total des salaires bruts versés chaque mois depuis janvier pour chaque salarié"
+  sql: |-
+    SELECT
+        TO_CHAR(fip.periode, 'YYYY-MM') AS mois,
+        COUNT(DISTINCT fip.salarie_id) AS nombre_salaries,
+        SUM(fip.salaire_brut) AS total_salaire_brut,
+        AVG(fip.salaire_brut) AS salaire_brut_moyen
+    FROM main_facts.fact_infos_paie fip
+    WHERE fip.periode >= DATE_TRUNC('year', CURRENT_DATE)
+    GROUP BY fip.periode
+    ORDER BY mois;
+
+- questionId: 23
+  questions: "top 10 salariés avec le plus haut net à payer le mois dernier"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        fip.net_a_payer
+    FROM main_facts.fact_infos_paie fip
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fip.salarie_id
+    WHERE fip.periode = DATE_TRUNC('month', CURRENT_DATE - INTERVAL '1 month')
+    ORDER BY fip.net_a_payer DESC
+    LIMIT 10;
+
+- questionId: 24
+  questions: "total des cotisations salariales et patronales versées chaque mois cette année"
+  sql: |-
+    SELECT
+        TO_CHAR(fip.periode, 'YYYY-MM') AS mois,
+        SUM(fip.cotisations_salariales) AS total_cot_salariales,
+        SUM(fip.cotisations_patronales) AS total_cot_patronales
+    FROM main_facts.fact_infos_paie fip
+    WHERE fip.periode >= DATE_TRUNC('year', CURRENT_DATE)
+    GROUP BY fip.periode
+    ORDER BY fip.periode;
+
+- questionId: 25
+  questions: "montant total du prélèvement à la source collecté mois par mois cette année"
+  sql: |-
+    SELECT
+        TO_CHAR(fip.periode, 'YYYY-MM') AS mois,
+        SUM(fip.prelevement_source) AS total_pas
+    FROM main_facts.fact_infos_paie fip
+    WHERE fip.periode >= DATE_TRUNC('year', CURRENT_DATE)
+    GROUP BY fip.periode
+    ORDER BY fip.periode;
+
+- questionId: 26
+  questions: "salariés dont le net imposable dépasse 5000 euros sur le bulletin du mois dernier"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        fip.net_imposable,
+        fip.net_a_payer
+    FROM main_facts.fact_infos_paie fip
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fip.salarie_id
+    WHERE fip.periode = DATE_TRUNC('month', CURRENT_DATE - INTERVAL '1 month')
+      AND fip.net_imposable > 5000
+    ORDER BY fip.net_imposable DESC;
+
+- questionId: 27
+  questions: "comparaison du net à payer entre ce mois-ci et le mois dernier pour chaque salarié"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        curr.net_a_payer AS net_mois_courant,
+        prev.net_a_payer AS net_mois_precedent,
+        curr.net_a_payer - prev.net_a_payer AS ecart
+    FROM main_facts.fact_infos_paie curr
+    JOIN main_facts.fact_infos_paie prev
+        ON prev.salarie_id = curr.salarie_id
+        AND prev.periode = curr.periode - INTERVAL '1 month'
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = curr.salarie_id
+    WHERE curr.periode = DATE_TRUNC('month', CURRENT_DATE)
+    ORDER BY ecart DESC;
+
+- questionId: 28
+  questions: "montant moyen net à payer par établissement sur le dernier mois de paie"
+  sql: |-
+    SELECT
+        de.nom_etablissement, de.siret,
+        COUNT(DISTINCT fip.salarie_id) AS nombre_salaries,
+        AVG(fip.net_a_payer) AS net_moyen,
+        SUM(fip.net_a_payer) AS total_net
+    FROM main_facts.fact_infos_paie fip
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fip.salarie_id
+    JOIN main_facts.fact_contrat fc ON fc.salarie_id = ds.salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE fc._deleted IS NULL
+      AND fip.periode = DATE_TRUNC('month', CURRENT_DATE - INTERVAL '1 month')
+    GROUP BY de.etablissement_id, de.nom_etablissement, de.siret
+    ORDER BY total_net DESC;
+
+- questionId: 29
+  questions: "salariés sans bulletin de paie généré le mois dernier malgré un contrat actif"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        de.nom_etablissement,
+        fc.date_debut_contrat
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fc.salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE fc._deleted IS NULL
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat > CURRENT_DATE)
+      AND NOT EXISTS (
+          SELECT 1 FROM main_facts.fact_infos_paie fip
+          WHERE fip.salarie_id = fc.salarie_id
+            AND fip.periode = DATE_TRUNC('month', CURRENT_DATE - INTERVAL '1 month')
+      )
+    ORDER BY ds.nom;
+
+# ──────────────────────────────────────────────────────────────
+# BLOC 4 — fact_presence_bulletin
+# ──────────────────────────────────────────────────────────────
+
+- questionId: 30
+  questions: "heures théoriques vs heures travaillées par salarié sur le bulletin de ce mois"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        fpb.heures_theoriques,
+        fpb.heures_travaillees,
+        fpb.heures_theoriques - fpb.heures_travaillees AS ecart_heures
+    FROM main_facts.fact_presence_bulletin fpb
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fpb.salarie_id
+    WHERE fpb.periode = DATE_TRUNC('month', CURRENT_DATE)
+    ORDER BY ecart_heures DESC;
+
+- questionId: 31
+  questions: "total des heures supplémentaires effectuées depuis le début de l'année par salarié"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        SUM(fpb.heures_supplementaires_remunerees_exonerees) AS total_heures_sup,
+        COUNT(DISTINCT fpb.bulletin_id) AS nombre_bulletins
+    FROM main_facts.fact_presence_bulletin fpb
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fpb.salarie_id
+    WHERE fpb.periode >= DATE_TRUNC('year', CURRENT_DATE)
+      AND fpb.heures_supplementaires_remunerees_exonerees > 0
+    GROUP BY ds.salarie_id, ds.matricule, ds.nom, ds.prenom
+    ORDER BY total_heures_sup DESC;
+
+- questionId: 32
+  questions: "total heures supplémentaires par salarié sur le dernier trimestre"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        SUM(fpb.heures_supplementaires_remunerees_exonerees) AS total_heures_sup,
+        COUNT(DISTINCT fpb.bulletin_id) AS nombre_bulletins
+    FROM main_facts.fact_presence_bulletin fpb
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fpb.salarie_id
+    WHERE fpb.periode >= DATE_TRUNC('quarter', CURRENT_DATE)
+      AND fpb.heures_supplementaires_remunerees_exonerees > 0
+    GROUP BY ds.salarie_id, ds.matricule, ds.nom, ds.prenom
+    ORDER BY total_heures_sup DESC;
+
+- questionId: 33
+  questions: "nombre moyen de jours travaillés par mois et par établissement depuis janvier"
+  sql: |-
+    SELECT
+        de.nom_etablissement,
+        TO_CHAR(fpb.periode, 'YYYY-MM') AS mois,
+        ROUND(AVG(fpb.jours_travailles), 1) AS jours_moyens
+    FROM main_facts.fact_presence_bulletin fpb
+    JOIN main_facts.fact_contrat fc ON fc.salarie_id = fpb.salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE fc._deleted IS NULL
+      AND fpb.periode >= DATE_TRUNC('year', CURRENT_DATE)
+    GROUP BY de.nom_etablissement, fpb.periode
+    ORDER BY de.nom_etablissement, mois;
+
+- questionId: 34
+  questions: "taux de présence moyen par établissement sur le dernier trimestre"
+  sql: |-
+    SELECT
+        de.nom_etablissement,
+        ROUND(
+            100.0 * SUM(fpb.heures_travaillees) / NULLIF(SUM(fpb.heures_theoriques), 0), 1
+        ) AS taux_presence_pct
+    FROM main_facts.fact_presence_bulletin fpb
+    JOIN main_facts.fact_contrat fc ON fc.salarie_id = fpb.salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE fc._deleted IS NULL
+      AND fpb.periode >= DATE_TRUNC('quarter', CURRENT_DATE)
+    GROUP BY de.nom_etablissement
+    ORDER BY taux_presence_pct DESC;
+
+- questionId: 35
+  questions: "salariés ayant des heures supplémentaires exonérées ce trimestre"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        SUM(fpb.heures_supplementaires_remunerees_exonerees) AS heures_sup_exo,
+        COUNT(DISTINCT fpb.bulletin_id) AS nb_bulletins
+    FROM main_facts.fact_presence_bulletin fpb
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fpb.salarie_id
+    WHERE fpb.periode >= DATE_TRUNC('quarter', CURRENT_DATE)
+      AND fpb.heures_supplementaires_remunerees_exonerees > 0
+    GROUP BY ds.salarie_id, ds.matricule, ds.nom, ds.prenom
+    ORDER BY heures_sup_exo DESC;
+
+# ──────────────────────────────────────────────────────────────
+# BLOC 5 — fact_primes_avantages
+# ──────────────────────────────────────────────────────────────
+
+- questionId: 36
+  questions: "total des primes fixes et exceptionnelles versées chaque mois cette année"
+  sql: |-
+    SELECT
+        TO_CHAR(fpa.periode, 'YYYY-MM') AS mois,
+        SUM(fpa.prime_fixe) AS total_primes_fixes,
+        SUM(fpa.prime_exceptionnelle) AS total_primes_exceptionnelles
+    FROM main_facts.fact_primes_avantages fpa
+    WHERE fpa.periode >= DATE_TRUNC('year', CURRENT_DATE)
+    GROUP BY fpa.periode
+    ORDER BY fpa.periode;
+
+- questionId: 37
+  questions: "quels salariés ont reçu une prime exceptionnelle ce mois-ci"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        fpa.prime_exceptionnelle
+    FROM main_facts.fact_primes_avantages fpa
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fpa.salarie_id
+    WHERE fpa.periode = DATE_TRUNC('month', CURRENT_DATE)
+      AND fpa.prime_exceptionnelle > 0
+    ORDER BY fpa.prime_exceptionnelle DESC;
+
+- questionId: 38
+  questions: "montant total des avantages en nature véhicule par salarié depuis le début de l'année"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        SUM(fpa.avantage_nature_vehicule) AS total_avantage_vehicule
+    FROM main_facts.fact_primes_avantages fpa
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fpa.salarie_id
+    WHERE fpa.periode >= DATE_TRUNC('year', CURRENT_DATE)
+      AND fpa.avantage_nature_vehicule > 0
+    GROUP BY ds.salarie_id, ds.matricule, ds.nom, ds.prenom
+    ORDER BY total_avantage_vehicule DESC;
+
+- questionId: 39
+  questions: "intéressement et participation distribués mois par mois cette année"
+  sql: |-
+    SELECT
+        TO_CHAR(fpa.periode, 'YYYY-MM') AS mois,
+        SUM(fpa.interessement) AS total_interessement,
+        SUM(fpa.participation) AS total_participation
+    FROM main_facts.fact_primes_avantages fpa
+    WHERE fpa.periode >= DATE_TRUNC('year', CURRENT_DATE)
+    GROUP BY fpa.periode
+    ORDER BY fpa.periode;
+
+- questionId: 40
+  questions: "cumul de la prime d'ancienneté par salarié depuis le début de cette année"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        SUM(fpa.prime_anciennete) AS total_prime_anciennete
+    FROM main_facts.fact_primes_avantages fpa
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fpa.salarie_id
+    WHERE fpa.periode >= DATE_TRUNC('year', CURRENT_DATE)
+      AND fpa.prime_anciennete > 0
+    GROUP BY ds.salarie_id, ds.matricule, ds.nom, ds.prenom
+    ORDER BY total_prime_anciennete DESC;
+
+# ──────────────────────────────────────────────────────────────
+# BLOC 6 — fact_cotisation
+# ──────────────────────────────────────────────────────────────
+
+- questionId: 41
+  questions: "cotisations totales salariales et patronales par salarié sur le mois dernier"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        fc2.total_cotisations_salariales,
+        fc2.total_cotisations_patronales
+    FROM main_facts.fact_cotisation fc2
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fc2.salarie_id
+    WHERE fc2.periode = DATE_TRUNC('month', CURRENT_DATE - INTERVAL '1 month')
+    ORDER BY fc2.total_cotisations_patronales DESC;
+
+- questionId: 42
+  questions: "base de cotisation tranche A par établissement mois par mois cette année"
+  sql: |-
+    SELECT
+        de.nom_etablissement,
+        TO_CHAR(fc2.periode, 'YYYY-MM') AS mois,
+        SUM(fc2.base_cotisation_tranche_a) AS base_tranche_a
+    FROM main_facts.fact_cotisation fc2
+    JOIN main_facts.fact_contrat fc ON fc.salarie_id = fc2.salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE fc2.periode >= DATE_TRUNC('year', CURRENT_DATE)
+      AND fc._deleted IS NULL
+    GROUP BY de.nom_etablissement, fc2.periode
+    ORDER BY de.nom_etablissement, mois;
+
+# ──────────────────────────────────────────────────────────────
+# BLOC 7 — fact_conges_bulletin
+# ──────────────────────────────────────────────────────────────
+
+- questionId: 43
+  questions: "solde de congés payés restants pour chaque salarié à ce jour"
+  sql: |-
+    SELECT DISTINCT ON (fcb.salarie_id)
+        ds.matricule, ds.nom, ds.prenom,
+        fcb.solde_cp_n AS solde_cp_actuel,
+        fcb.solde_rtt,
+        fcb.periode AS derniere_periode
+    FROM main_facts.fact_conges_bulletin fcb
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fcb.salarie_id
+    WHERE fcb.salarie_id IS NOT NULL
+    ORDER BY fcb.salarie_id, fcb.periode DESC;
+
+- questionId: 44
+  questions: "salariés avec un solde de congés négatif à ce jour"
+  sql: |-
+    SELECT DISTINCT ON (fcb.salarie_id)
+        ds.matricule, ds.nom, ds.prenom,
+        fcb.solde_cp_n AS solde_negatif,
+        fcb.periode
+    FROM main_facts.fact_conges_bulletin fcb
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fcb.salarie_id
+    WHERE fcb.solde_cp_n < 0
+    ORDER BY fcb.salarie_id, fcb.periode DESC;
+
+- questionId: 45
+  questions: "congés acquis vs congés pris depuis le début de la période N"
+  sql: |-
+    SELECT DISTINCT ON (fcb.salarie_id)
+        ds.matricule, ds.nom, ds.prenom,
+        fcb.cp_acquis_n,
+        fcb.cp_pris_n,
+        fcb.solde_cp_n,
+        fcb.periode AS derniere_periode_connue
+    FROM main_facts.fact_conges_bulletin fcb
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fcb.salarie_id
+    ORDER BY fcb.salarie_id, fcb.periode DESC;
+
+# ──────────────────────────────────────────────────────────────
+# BLOC 8 — fact_absence_bulletin
+# ──────────────────────────────────────────────────────────────
+
+- questionId: 46
+  questions: "heures d'absence maladie déclarées dans les bulletins du mois dernier"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        fab.heures_absence_maladie,
+        fab.jours_absence_maladie
+    FROM main_facts.fact_absence_bulletin fab
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fab.salarie_id
+    WHERE fab.periode = DATE_TRUNC('month', CURRENT_DATE - INTERVAL '1 month')
+      AND fab.heures_absence_maladie > 0
+    ORDER BY fab.heures_absence_maladie DESC;
+
+- questionId: 47
+  questions: "total des jours d'accident de travail déclarés dans les bulletins mois par mois cette année"
+  sql: |-
+    SELECT
+        TO_CHAR(fab.periode, 'YYYY-MM') AS mois,
+        SUM(fab.jours_absence_accident_travail) AS total_jours_at
+    FROM main_facts.fact_absence_bulletin fab
+    WHERE fab.periode >= DATE_TRUNC('year', CURRENT_DATE)
+    GROUP BY fab.periode
+    ORDER BY fab.periode;
+
+# ──────────────────────────────────────────────────────────────
+# BLOC 9 — fact_exoneration_bulletin
+# ──────────────────────────────────────────────────────────────
+
+- questionId: 48
+  questions: "montant total des réductions Fillon par établissement depuis le début de l'année"
+  sql: |-
+    SELECT
+        de.nom_etablissement,
+        SUM(feb.reduction_fillon) AS total_reduction_fillon
+    FROM main_facts.fact_exoneration_bulletin feb
+    JOIN main_facts.fact_contrat fc ON fc.salarie_id = feb.salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE fc._deleted IS NULL
+      AND feb.periode >= DATE_TRUNC('year', CURRENT_DATE)
+    GROUP BY de.nom_etablissement
+    ORDER BY total_reduction_fillon DESC;
+
+- questionId: 49
+  questions: "exonérations sur heures supplémentaires par salarié depuis le début de ce trimestre"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        SUM(feb.exoneration_heures_sup) AS total_exo_hs
+    FROM main_facts.fact_exoneration_bulletin feb
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = feb.salarie_id
+    WHERE feb.periode >= DATE_TRUNC('quarter', CURRENT_DATE)
+      AND feb.exoneration_heures_sup > 0
+    GROUP BY ds.salarie_id, ds.matricule, ds.nom, ds.prenom
+    ORDER BY total_exo_hs DESC;
+
+# ──────────────────────────────────────────────────────────────
+# BLOC 10 — fact_contrat_organisme_comp
+# ──────────────────────────────────────────────────────────────
+
+- questionId: 50
+  questions: "liste des mutuelles associées aux contrats actifs aujourd'hui"
+  sql: |-
+    SELECT
+        ds.nom, ds.prenom,
+        de.nom_etablissement,
+        fco.nom_organisme,
+        fco.nom_contrat,
+        fco.ref_contrat
+    FROM main_facts.fact_contrat_organisme_comp fco
+    JOIN main_facts.fact_contrat fc ON fc.contrat_id = fco.contrat_salarie_id
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fc.salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE fc._deleted IS NULL
+      AND fco.type_organisme = 'MUTUELLE'
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat > CURRENT_DATE)
+    ORDER BY de.nom_etablissement, ds.nom;
+
+- questionId: 51
+  questions: "contrats actifs sans mutuelle associée à ce jour"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        de.nom_etablissement,
+        fc.date_debut_contrat
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fc.salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat > CURRENT_DATE)
+      AND NOT EXISTS (
+          SELECT 1 FROM main_facts.fact_contrat_organisme_comp fco
+          WHERE fco.contrat_salarie_id = fc.contrat_id
+            AND fco.type_organisme = 'MUTUELLE'
+      )
+    ORDER BY ds.nom;
+
+- questionId: 52
+  questions: "nombre de contrats de prévoyance actifs par établissement"
+  sql: |-
+    SELECT
+        de.nom_etablissement,
+        COUNT(DISTINCT fco.contrat_salarie_id) AS nb_contrats_prevoyance
+    FROM main_facts.fact_contrat_organisme_comp fco
+    JOIN main_facts.fact_contrat fc ON fc.contrat_id = fco.contrat_salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE fc._deleted IS NULL
+      AND fco.type_organisme = 'PREVOYANCE'
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat > CURRENT_DATE)
+    GROUP BY de.nom_etablissement
+    ORDER BY nb_contrats_prevoyance DESC;
+
+# ──────────────────────────────────────────────────────────────
+# BLOC 11 — fact_nature_declaration
+# ──────────────────────────────────────────────────────────────
+
+- questionId: 53
+  questions: "combien d'entrées et de sorties déclarées par SIRET ce mois-ci pour chaque établissement"
+  sql: |-
+    SELECT
+        fnd.siret,
+        de.nom_etablissement,
+        SUM(fnd.nb_entrees) AS nb_entrees_ce_mois,
+        SUM(fnd.nb_sorties) AS nb_sorties_ce_mois
+    FROM main_facts.fact_nature_declaration fnd
+    JOIN main_dimensions.dim_etablissement de ON de.siret = fnd.siret
+    WHERE fnd.periode >= DATE_TRUNC('month', CURRENT_DATE)
+      AND fnd.periode < DATE_TRUNC('month', CURRENT_DATE) + INTERVAL '1 month'
+    GROUP BY fnd.siret, de.nom_etablissement
+    ORDER BY nb_entrees_ce_mois DESC;
+
+- questionId: 54
+  questions: "évolution mensuelle des embauches et fins de contrat sur les 6 derniers mois"
+  sql: |-
+    SELECT
+        TO_CHAR(fnd.periode, 'YYYY-MM') AS mois,
+        SUM(fnd.nb_entrees) AS total_entrees,
+        SUM(fnd.nb_sorties) AS total_sorties
+    FROM main_facts.fact_nature_declaration fnd
+    WHERE fnd.periode >= CURRENT_DATE - INTERVAL '6 months'
+    GROUP BY fnd.periode
+    ORDER BY fnd.periode;
+
+- questionId: 55
+  questions: "turnover mensuel calculé sur les 12 derniers mois"
+  sql: |-
+    SELECT
+        TO_CHAR(fnd.periode, 'YYYY-MM') AS mois,
+        SUM(fnd.nb_entrees) AS entrees,
+        SUM(fnd.nb_sorties) AS sorties,
+        ROUND(
+            100.0 * SUM(fnd.nb_sorties) / NULLIF((SUM(fnd.nb_entrees) + SUM(fnd.nb_sorties)) / 2.0, 0), 2
+        ) AS taux_turnover_pct
+    FROM main_facts.fact_nature_declaration fnd
+    WHERE fnd.periode >= CURRENT_DATE - INTERVAL '12 months'
+    GROUP BY fnd.periode
+    ORDER BY fnd.periode;
+
+# ──────────────────────────────────────────────────────────────
+# BLOC 12 — dim_salarie
+# ──────────────────────────────────────────────────────────────
+
+- questionId: 56
+  questions: "salariés dont l'anniversaire tombe ce mois-ci"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        ds.date_naissance,
+        EXTRACT('YEAR' FROM AGE(ds.date_naissance)) AS age_actuel
+    FROM main_dimensions.dim_salarie ds
+    WHERE ds._deleted IS NULL
+      AND EXTRACT('MONTH' FROM ds.date_naissance) = EXTRACT('MONTH' FROM CURRENT_DATE)
+    ORDER BY EXTRACT('DAY' FROM ds.date_naissance);
+
+- questionId: 57
+  questions: "salariés de 55 ans et plus encore en poste aujourd'hui"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        ds.age,
+        de.nom_etablissement,
+        fc.date_debut_contrat
+    FROM main_dimensions.dim_salarie ds
+    JOIN main_facts.fact_contrat fc ON fc.salarie_id = ds.salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE ds._deleted IS NULL
+      AND fc._deleted IS NULL
+      AND ds.age >= 55
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat > CURRENT_DATE)
+    ORDER BY ds.age DESC;
+
+- questionId: 58
+  questions: "répartition par sexe et tranche d'âge des salariés actifs à ce jour"
+  sql: |-
+    SELECT
+        ds.sexe,
+        CASE
+            WHEN ds.age < 25 THEN 'Moins de 25 ans'
+            WHEN ds.age BETWEEN 25 AND 34 THEN '25-34 ans'
+            WHEN ds.age BETWEEN 35 AND 44 THEN '35-44 ans'
+            WHEN ds.age BETWEEN 45 AND 54 THEN '45-54 ans'
+            ELSE '55 ans et plus'
+        END AS tranche_age,
+        COUNT(*) AS nombre_salaries
+    FROM main_dimensions.dim_salarie ds
+    JOIN main_facts.fact_contrat fc ON fc.salarie_id = ds.salarie_id
+    WHERE ds._deleted IS NULL
+      AND ds.age IS NOT NULL
+      AND fc._deleted IS NULL
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat > CURRENT_DATE)
+    GROUP BY ds.sexe, tranche_age
+    ORDER BY ds.sexe, tranche_age;
+
+- questionId: 59
+  questions: "salariés proches de la retraite (60 ans ou plus) avec leur ancienneté actuelle"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        ds.age,
+        fc.date_debut_contrat,
+        AGE(CURRENT_DATE, fc.date_debut_contrat) AS anciennete_actuelle,
+        de.nom_etablissement
+    FROM main_dimensions.dim_salarie ds
+    JOIN main_facts.fact_contrat fc ON fc.salarie_id = ds.salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE ds._deleted IS NULL
+      AND fc._deleted IS NULL
+      AND ds.age >= 60
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat > CURRENT_DATE)
+    ORDER BY ds.age DESC;
+
+# ──────────────────────────────────────────────────────────────
+# BLOC 13 — dim_etablissement + dim_dossier
+# ──────────────────────────────────────────────────────────────
+
+- questionId: 60
+  questions: "liste des établissements avec leur effectif actuel et secteur d'activité"
+  sql: |-
+    SELECT
+        de.nom_etablissement, de.siret, de.ville,
+        de.effectif,
+        dsa.libelle AS secteur_activite
+    FROM main_dimensions.dim_etablissement de
+    LEFT JOIN main_dimensions.dim_secteur_activite dsa ON dsa.code = de.code_secteur_activite
+    ORDER BY de.effectif DESC NULLS LAST;
+
+- questionId: 61
+  questions: "répartition des établissements par forme juridique de leur dossier employeur"
+  sql: |-
+    SELECT
+        dd.libelle_forme_juridique,
+        COUNT(DISTINCT de.etablissement_id) AS nb_etablissements
+    FROM main_dimensions.dim_etablissement de
+    JOIN main_dimensions.dim_dossier dd ON dd.dossier_id = de.dossier_id
+    WHERE dd._deleted IS NULL
+    GROUP BY dd.libelle_forme_juridique
+    ORDER BY nb_etablissements DESC;
+
+- questionId: 62
+  questions: "établissements avec leur convention collective principale en vigueur"
+  sql: |-
+    SELECT
+        de.nom_etablissement, de.siret,
+        dcc.libelle AS convention_collective,
+        dcc.validity_start_date AS date_entree_en_vigueur
+    FROM main_dimensions.dim_etablissement de
+    JOIN main_dimensions.dim_conventions_collectives dcc
+        ON dcc.code = de.code_ccn_principale
+    ORDER BY de.nom_etablissement;
+
+# ──────────────────────────────────────────────────────────────
+# BLOC 14 — dim_motifs_fin_contrat
+# ──────────────────────────────────────────────────────────────
+
+- questionId: 63
+  questions: "répartition des fins de contrat par motif depuis le début de cette année"
+  sql: |-
+    SELECT
+        dmfc.libelle AS motif_fin,
+        COUNT(fc.contrat_id) AS nb_contrats_termines
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_motifs_fin_contrat dmfc ON dmfc.code = fc.code_motif_fin_contrat
+    WHERE fc._deleted IS NULL
+      AND fc.date_fin_contrat >= DATE_TRUNC('year', CURRENT_DATE)
+    GROUP BY dmfc.libelle
+    ORDER BY nb_contrats_termines DESC;
+
+- questionId: 64
+  questions: "licenciements enregistrés au cours des 6 derniers mois"
+  sql: |-
+    SELECT
+        ds.nom, ds.prenom,
+        dmfc.libelle AS motif,
+        fc.date_fin_contrat,
+        de.nom_etablissement
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fc.salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    JOIN main_dimensions.dim_motifs_fin_contrat dmfc ON dmfc.code = fc.code_motif_fin_contrat
+    WHERE fc._deleted IS NULL
+      AND dmfc.libelle ILIKE '%licenciement%'
+      AND fc.date_fin_contrat >= CURRENT_DATE - INTERVAL '6 months'
+    ORDER BY fc.date_fin_contrat DESC;
+
+- questionId: 65
+  questions: "ruptures conventionnelles enregistrées depuis le début de cette année"
+  sql: |-
+    SELECT
+        ds.nom, ds.prenom,
+        fc.date_fin_contrat,
+        de.nom_etablissement
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fc.salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    JOIN main_dimensions.dim_motifs_fin_contrat dmfc ON dmfc.code = fc.code_motif_fin_contrat
+    WHERE fc._deleted IS NULL
+      AND dmfc.libelle ILIKE '%rupture conventionnelle%'
+      AND fc.date_fin_contrat >= DATE_TRUNC('year', CURRENT_DATE)
+    ORDER BY fc.date_fin_contrat DESC;
+
+# ──────────────────────────────────────────────────────────────
+# BLOC 15 — dim_natures_contrats + dim_types_contrat
+# ──────────────────────────────────────────────────────────────
+
+- questionId: 66
+  questions: "répartition des salariés en poste aujourd'hui par nature de contrat"
+  sql: |-
+    SELECT
+        dnc.libelle AS nature_contrat,
+        COUNT(DISTINCT fc.salarie_id) AS nb_salaries
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_natures_contrats dnc ON dnc.code = fc.code_nature_contrat
+    WHERE fc._deleted IS NULL
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat > CURRENT_DATE)
+    GROUP BY dnc.libelle
+    ORDER BY nb_salaries DESC;
+
+- questionId: 67
+  questions: "contrats de mission intérimaire encore actifs à ce jour"
+  sql: |-
+    SELECT
+        ds.nom, ds.prenom,
+        fc.date_debut_contrat,
+        fc.date_fin_previsionnelle,
+        de.nom_etablissement
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fc.salarie_id
+    JOIN main_dimensions.dim_natures_contrats dnc ON dnc.code = fc.code_nature_contrat
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE fc._deleted IS NULL
+      AND dnc.libelle ILIKE '%mission%'
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat >= CURRENT_DATE)
+    ORDER BY fc.date_fin_previsionnelle;
+
+- questionId: 68
+  questions: "salariés en contrat saisonnier actif en ce moment"
+  sql: |-
+    SELECT
+        ds.nom, ds.prenom,
+        fc.date_debut_contrat,
+        COALESCE(fc.date_fin_contrat, fc.date_fin_previsionnelle) AS date_fin,
+        de.nom_etablissement
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fc.salarie_id
+    JOIN main_dimensions.dim_types_contrat dtc ON dtc.code = fc.code_type_contrat
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE fc._deleted IS NULL
+      AND LOWER(dtc.libelle) ILIKE '%saisonnier%'
+      AND fc.date_debut_contrat <= CURRENT_DATE
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat >= CURRENT_DATE)
+    ORDER BY fc.date_debut_contrat DESC;
+
+# ──────────────────────────────────────────────────────────────
+# BLOC 16 — dim_statuts_salaries_conventionnels
+# ──────────────────────────────────────────────────────────────
+
+- questionId: 69
+  questions: "répartition cadres vs non-cadres parmi les salariés en poste aujourd'hui"
+  sql: |-
+    SELECT
+        dssc.libelle AS statut_professionnel,
+        COUNT(DISTINCT fc.salarie_id) AS nb_salaries
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_statuts_salaries_conventionnels dssc
+        ON dssc.code = fc.code_statut_professionnel
+    WHERE fc._deleted IS NULL
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat > CURRENT_DATE)
+    GROUP BY dssc.libelle
+    ORDER BY nb_salaries DESC;
+
+- questionId: 70
+  questions: "salaire moyen actuel par statut professionnel"
+  sql: |-
+    SELECT
+        dssc.libelle AS statut,
+        ROUND(AVG(fc.salaire_base_mensuel), 2) AS salaire_moyen,
+        COUNT(DISTINCT fc.salarie_id) AS nb_salaries
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_statuts_salaries_conventionnels dssc
+        ON dssc.code = fc.code_statut_professionnel
+    WHERE fc._deleted IS NULL
+      AND fc.salaire_base_mensuel IS NOT NULL
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat > CURRENT_DATE)
+    GROUP BY dssc.libelle
+    ORDER BY salaire_moyen DESC;
+
+# ──────────────────────────────────────────────────────────────
+# BLOC 17 — dim_secteur_activite + dim_conventions_collectives
+# ──────────────────────────────────────────────────────────────
+
+- questionId: 71
+  questions: "masse salariale brute par secteur d'activité sur le mois dernier"
+  sql: |-
+    SELECT
+        dsa.libelle AS secteur_activite,
+        SUM(fip.salaire_brut) AS masse_brute_totale
+    FROM main_facts.fact_infos_paie fip
+    JOIN main_facts.fact_contrat fc ON fc.salarie_id = fip.salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    JOIN main_dimensions.dim_secteur_activite dsa ON dsa.code = de.code_secteur_activite
+    WHERE fc._deleted IS NULL
+      AND fip.periode = DATE_TRUNC('month', CURRENT_DATE - INTERVAL '1 month')
+    GROUP BY dsa.libelle
+    ORDER BY masse_brute_totale DESC;
+
+- questionId: 72
+  questions: "nombre de contrats actifs aujourd'hui par convention collective"
+  sql: |-
+    SELECT
+        dcc.libelle AS convention_collective,
+        COUNT(DISTINCT fc.contrat_id) AS nb_contrats_actifs
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_conventions_collectives dcc ON dcc.code = fc.code_ccn
+    WHERE fc._deleted IS NULL
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat > CURRENT_DATE)
+    GROUP BY dcc.libelle
+    ORDER BY nb_contrats_actifs DESC;
+
+# ──────────────────────────────────────────────────────────────
+# BLOC 18 — dim_unite_mesure_quotite_travail
+# ──────────────────────────────────────────────────────────────
+
+- questionId: 73
+  questions: "répartition des contrats actifs ce jour par unité de mesure du temps de travail"
+  sql: |-
+    SELECT
+        dumqt.libelle AS unite_temps,
+        COUNT(fc.contrat_id) AS nb_contrats
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_unite_mesure_quotite_travail dumqt
+        ON dumqt.code = fc.code_unite_temps_travail
+    WHERE fc._deleted IS NULL
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat > CURRENT_DATE)
+    GROUP BY dumqt.libelle
+    ORDER BY nb_contrats DESC;
+
+- questionId: 74
+  questions: "salariés au forfait jour actuellement en poste avec leur salaire de base"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        fc.salaire_base_mensuel,
+        de.nom_etablissement
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fc.salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    JOIN main_dimensions.dim_unite_mesure_quotite_travail dumqt
+        ON dumqt.code = fc.code_unite_temps_travail
+    WHERE fc._deleted IS NULL
+      AND dumqt.libelle = 'Forfait jour'
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat > CURRENT_DATE)
+    ORDER BY ds.nom;
+
+# ──────────────────────────────────────────────────────────────
+# BLOC 19 — Analytique RH croisée multi-tables
+# ──────────────────────────────────────────────────────────────
+
+- questionId: 75
+  questions: "coût employeur total par établissement mois par mois depuis janvier"
+  sql: |-
+    SELECT
+        de.nom_etablissement,
+        TO_CHAR(fip.periode, 'YYYY-MM') AS mois,
+        SUM(fip.salaire_brut) AS total_brut,
+        SUM(fip.cotisations_patronales) AS total_charges,
+        SUM(fip.salaire_brut + fip.cotisations_patronales) AS cout_total_employeur
+    FROM main_facts.fact_infos_paie fip
+    JOIN main_facts.fact_contrat fc ON fc.salarie_id = fip.salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE fc._deleted IS NULL
+      AND fip.periode >= DATE_TRUNC('year', CURRENT_DATE)
+    GROUP BY de.nom_etablissement, fip.periode
+    ORDER BY de.nom_etablissement, mois;
+
+- questionId: 76
+  questions: "salariés absents croisées avec le type de contrat depuis le début de l'année"
+  sql: |-
+    SELECT
+        dtc.libelle AS type_contrat,
+        COUNT(fa.id) AS nb_absences,
+        ROUND(AVG(fa.nb_jours_calendaires), 2) AS duree_moyenne_jours
+    FROM main_facts.fact_absence fa
+    JOIN main_facts.fact_contrat fc ON fc.salarie_id = fa.salarie_id
+    JOIN main_dimensions.dim_types_contrat dtc ON dtc.code = fc.code_type_contrat
+    WHERE fc._deleted IS NULL
+      AND fa.periode_debut >= DATE_TRUNC('year', CURRENT_DATE)
+    GROUP BY dtc.libelle
+    ORDER BY nb_absences DESC;
+
+- questionId: 77
+  questions: "ratio hommes femmes par établissement parmi les salariés actifs aujourd'hui"
+  sql: |-
+    SELECT
+        de.nom_etablissement,
+        SUM(CASE WHEN ds.sexe = 'M' THEN 1 ELSE 0 END) AS nb_hommes,
+        SUM(CASE WHEN ds.sexe = 'F' THEN 1 ELSE 0 END) AS nb_femmes,
+        ROUND(100.0 * SUM(CASE WHEN ds.sexe = 'F' THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0), 1) AS pct_femmes
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fc.salarie_id
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE fc._deleted IS NULL AND ds._deleted IS NULL
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat > CURRENT_DATE)
+    GROUP BY de.nom_etablissement
+    ORDER BY de.nom_etablissement;
+
+- questionId: 78
+  questions: "écart de salaire moyen entre hommes et femmes par type de contrat à ce jour"
+  sql: |-
+    SELECT
+        dtc.libelle AS type_contrat,
+        ROUND(AVG(CASE WHEN ds.sexe = 'M' THEN fc.salaire_base_mensuel END), 2) AS salaire_moyen_hommes,
+        ROUND(AVG(CASE WHEN ds.sexe = 'F' THEN fc.salaire_base_mensuel END), 2) AS salaire_moyen_femmes,
+        ROUND(
+            AVG(CASE WHEN ds.sexe = 'M' THEN fc.salaire_base_mensuel END) -
+            AVG(CASE WHEN ds.sexe = 'F' THEN fc.salaire_base_mensuel END), 2
+        ) AS ecart_h_f
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fc.salarie_id
+    JOIN main_dimensions.dim_types_contrat dtc ON dtc.code = fc.code_type_contrat
+    WHERE fc._deleted IS NULL AND fc.salaire_base_mensuel IS NOT NULL
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat > CURRENT_DATE)
+    GROUP BY dtc.libelle
+    ORDER BY ecart_h_f DESC NULLS LAST;
+
+- questionId: 79
+  questions: "net à payer total par convention collective sur le bulletin du mois dernier"
+  sql: |-
+    SELECT
+        dcc.libelle AS convention_collective,
+        COUNT(DISTINCT fip.salarie_id) AS nb_salaries,
+        SUM(fip.net_a_payer) AS total_net_mois_dernier
+    FROM main_facts.fact_infos_paie fip
+    JOIN main_facts.fact_contrat fc ON fc.salarie_id = fip.salarie_id
+    JOIN main_dimensions.dim_conventions_collectives dcc ON dcc.code = fc.code_ccn
+    WHERE fc._deleted IS NULL
+      AND fip.periode = DATE_TRUNC('month', CURRENT_DATE - INTERVAL '1 month')
+    GROUP BY dcc.libelle
+    ORDER BY total_net_mois_dernier DESC;
+
+- questionId: 80
+  questions: "salariés ayant eu des heures supplémentaires et des absences sur le même mois cette année"
+  sql: |-
+    SELECT
+        ds.matricule, ds.nom, ds.prenom,
+        fpb.periode,
+        fpb.heures_supplementaires_remunerees_exonerees AS heures_sup,
+        fab.heures_absence_maladie AS heures_absence
+    FROM main_facts.fact_presence_bulletin fpb
+    JOIN main_facts.fact_absence_bulletin fab
+        ON fab.salarie_id = fpb.salarie_id AND fab.periode = fpb.periode
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fpb.salarie_id
+    WHERE fpb.heures_supplementaires_remunerees_exonerees > 0
+      AND fab.heures_absence_maladie > 0
+      AND fpb.periode >= DATE_TRUNC('year', CURRENT_DATE)
+    ORDER BY fpb.periode DESC;
+
+- questionId: 81
+  questions: "ancienneté médiane des salariés établissement calculée à ce jour"
+  sql: |-
+    SELECT
+        de.nom_etablissement,
+        ROUND(PERCENTILE_CONT(0.5) WITHIN GROUP (
+            ORDER BY EXTRACT(EPOCH FROM AGE(CURRENT_DATE, fc.date_debut_contrat)) / 31557600.0
+        ), 1) AS anciennete_mediane_annees
+    FROM main_facts.fact_contrat fc
+    JOIN main_dimensions.dim_etablissement de ON de.etablissement_id = fc.etablissement_rattachement_id
+    WHERE fc._deleted IS NULL
+      AND (fc.date_fin_contrat IS NULL OR fc.date_fin_contrat > CURRENT_DATE)
+    GROUP BY de.nom_etablissement
+    ORDER BY anciennete_mediane_annees DESC;
+
+- questionId: 82
+  questions: "salariés en absence maladie longue durée avec leur convention collective applicable"
+  sql: |-
+    SELECT
+        ds.nom, ds.prenom,
+        fa.periode_debut, fa.periode_fin,
+        fa.nb_jours_calendaires,
+        dcc.libelle AS convention_collective
+    FROM main_facts.fact_absence fa
+    JOIN main_dimensions.dim_salarie ds ON ds.salarie_id = fa.salarie_id
+    JOIN main_dimensions.dim_type_absence dta ON dta.code = fa.code_absence
+    JOIN main_facts.fact_contrat fc ON fc.salarie_id = fa.salarie_id
+    JOIN main_dimensions.dim_conventions_collectives dcc ON dcc.code = fc.code_ccn
+    WHERE dta.libelle ILIKE '%maladie%'
+      AND fa.nb_jours_calendaires > 90
+    ORDER BY fa.nb_jours_calendaires DESC;
+
+- questionId: 83
+  questions: "salaire moyen par type de contrat sur les bulletins du mois dernier"
+  sql: |-
+    SELECT
+        dtc.libelle AS type_contrat,
+        COUNT(DISTINCT fip.salarie_id) AS nb_salaries,
+        ROUND(AVG(fip.salaire_brut), 2) AS salaire_brut_moyen_mois_dernier
+    FROM main_facts.fact_infos_paie fip
+    JOIN main_facts.fact_contrat fc ON fc.salarie_id = fip.salarie_id
+    JOIN main_dimensions.dim_types_contrat dtc ON dtc.code = fc.code_type_contrat
+    WHERE fc._deleted IS NULL
+      AND fip.periode = DATE_TRUNC('month', CURRENT_DATE - INTERVAL '1 month')
+    GROUP BY dtc.libelle
+    ORDER BY salaire_brut_moyen_mois_dernier DESC;

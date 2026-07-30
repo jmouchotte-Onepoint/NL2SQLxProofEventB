@@ -1,0 +1,70 @@
+table: fact_conges_bulletin
+schema: main_facts
+description: Table de faits des congés payés et RTT par bulletin de paie. Contient les cumuls acquis, pris et les soldes de CP et RTT sur les périodes N, N-1 et N-2 pour chaque salarié.
+columns:
+  - name: bulletin_id
+    type: uuid
+  - name: periode
+    type: date
+  - name: salarie_id
+    type: uuid
+  - name: cumul_cp_acquis
+    type: numeric
+  - name: cumul_cp_m1_acquis
+    type: numeric
+  - name: cumul_cp_pris
+    type: numeric
+  - name: cumul_assiettes_10e_cp
+    type: numeric
+  - name: cumul_montant_cp_pris
+    type: numeric
+  - name: cumul_cp_m1_pris
+    type: numeric
+  - name: cumul_assiette_10e_cp_m1
+    type: numeric
+  - name: cumul_montant_cp_m1_pris
+    type: numeric
+  - name: cumul_cp_m2_acquis
+    type: numeric
+  - name: cumul_cp_m2_pris
+    type: numeric
+  - name: cumul_assiette_10e_cp_m2
+    type: numeric
+  - name: cumul_montant_cp_m2_pris
+    type: numeric
+  - name: nombre_cp_pris
+    type: numeric
+  - name: montant_maintien_cp
+    type: numeric
+  - name: solde_cp
+    type: numeric
+  - name: solde_cp_m1
+    type: numeric
+  - name: solde_cp_m2
+    type: numeric
+  - name: maintien_taux_jour
+    type: numeric
+  - name: nombre_rtt_pris
+    type: numeric
+  - name: montant_maintien_rtt
+    type: numeric
+  - name: cumul_rtt_acquis
+    type: numeric
+  - name: cumul_rtt_pris
+    type: numeric
+  - name: cumul_rtt_m1_acquis
+    type: numeric
+  - name: cumul_rtt_m1_pris
+    type: numeric
+  - name: solde_rtt
+    type: numeric
+  - name: solde_rtt_m1
+    type: numeric
+  - name: souscription_id
+    type: uuid
+joins:
+  - columns: salarie_id
+    source:
+      schema: main_dimensions
+      table: dim_salarie
+      columns: salarie_id

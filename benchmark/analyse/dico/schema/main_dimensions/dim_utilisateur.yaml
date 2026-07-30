@@ -1,0 +1,28 @@
+table: dim_utilisateur
+schema: main_dimensions
+description: Table des utilisateurs internes (gestionnaires de paie, agents). Contient les informations identité et de profil des collaborateurs ayant accès au système.
+columns:
+  - name: agent_id
+    type: uuid
+  - name: profil_info_json
+    type: jsonb
+  - name: nom
+    type: character varying
+  - name: prenom
+    type: character varying
+  - name: nom_naissance
+    type: character varying
+  - name: matricule
+    type: character varying
+  - name: telephone
+    type: character varying
+  - name: email
+    type: character varying
+  - name: profil_type
+    type: character varying
+  - name: profil_name
+    type: character varying
+  - name: souscription_id
+    type: uuid
+  - name: _last_update
+    type: timestamp without time zone

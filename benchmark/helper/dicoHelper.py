@@ -27,27 +27,48 @@ class DicoHelper():
             # Initilisation du schema
             if SQL.SCHEMA.value in data:
                 schema = data[SQL.SCHEMA.value]
-                if schema not in dicoDatabase:
-                    dicoDatabase[schema] = {}
 
-            filterColumns = []
+            columnsJsonData = {}
             columns = data[SQL.COLONNES.value]
             for col in columns:
                 colName = col[SQL.NAME.value]
+                col[SQL.NAME.value] = f"{schema}.{data[SQL.TABLE.value]}.{colName}"
                 # Conserver que les tables utiles
                 if colName not in COLUMNS_BLACK_LIST:
                     try: 
                         # Ajout et conservation uniquement si description
                         col = col | {SQL.DESCRIPTION.value: self.definition[colName]}
-                        filterColumns.append(col)
+                        columnsJsonData[colName] = col
                     except:
                         continue
+            
             # Update le schema
-            data[SQL.COLONNES.value] = filterColumns
+            data[SQL.COLONNES.value] = columnsJsonData
+
+            joinsJsonData = {}
+            joins = data.get(SQL.JOINS.value, [])
+            for join in joins:
+                joinName = join[SQL.COLONNES.value]
+                # Conserver que les joins utiles
+                if joinName not in COLUMNS_BLACK_LIST:
+                    try:
+                        # Ajout et conservation uniquement si description
+                        source = join[SQL.SOURCE.value]
+                        sourceName = source[SQL.SCHEMA.value] + "." + source[SQL.TABLE.value] + "." + source[SQL.COLONNES.value]
+                        joinColumnName = f"{schema}.{data[SQL.TABLE.value]}.{joinName}"
+                        joinsJsonData[joinName] = {
+                            SQL.NAME.value: joinColumnName, 
+                            SQL.SOURCE.value: source[SQL.SCHEMA.value] + "." + source[SQL.TABLE.value],
+                            SQL.SOURCE_NAME.value: sourceName,
+                        }
+                    except:
+                        continue
+            data[SQL.JOINS.value] = joinsJsonData
 
             tableName = data.get(SQL.TABLE.value)
-            if schema not in dicoDatabase[schema]:
-                dicoDatabase[schema][tableName] = data
+            keyValue = f"{schema}.{tableName}"
+            if keyValue not in dicoDatabase:
+                dicoDatabase[keyValue] = data
 
         # Sauvegarde du dictionnaire complet
         files.writeYamlFile(f"{self.pathToDico}/buildDico.yaml", dicoDatabase)

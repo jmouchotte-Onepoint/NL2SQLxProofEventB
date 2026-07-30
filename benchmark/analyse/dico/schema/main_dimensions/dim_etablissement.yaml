@@ -1,0 +1,69 @@
+table: dim_etablissement
+schema: main_dimensions
+description: Table des informations d'un établissement associé à un dossier, un identifiant de la situation de établissement
+gold: true
+columns:
+  - name: situation_etablissement_id
+    type: uuid
+  - name: dossier_id
+    type: uuid
+    gold: true
+  - name: nom_etablissement
+    type: character varying
+  - name: siret
+    type: character varying
+  - name: adresse
+    type: character varying
+  - name: code_postal
+    type: character varying
+  - name: ville
+    type: character varying
+  - name: code_pays
+    type: character varying
+  - name: code_secteur_activite
+    type: character varying
+  - name: libelle_secteur_activite
+    type: character varying
+  - name: code_ccn_principale
+    type: character varying
+  - name: code_ccn_autre
+    type: ARRAY
+  - name: mode_reglement_salaires
+    type: character varying
+  - name: etablissement_id
+    gold: true
+    type: uuid
+  - name: souscription_id
+    type: uuid
+  - name: organisme_date_debut
+    type: date
+  - name: organisme_date_debut_adhesion
+    type: date
+  - name: organisme_date_fin
+    type: date
+  - name: organisme_date_fin_adhesion
+    type: date
+  - name: regime_ss
+    type: character varying
+  - name: _valid_from
+    type: date
+  - name: _valid_to
+    type: date
+  - name: _last_update
+    type: timestamp without time zone
+joins:
+  - columns: dossier_id
+    source:
+      schema: main_dimensions
+      table: dim_dossier
+      columns: dossier_id
+  - columns: code_ccn_principale
+    source:
+      schema: main_dimensions
+      table: dim_conventions_collectives
+      columns: code
+  - columns: etablissement_id
+    source:
+      table: fact_contrat
+      schema: main_facts
+      columns: etablissement_rattachement_id

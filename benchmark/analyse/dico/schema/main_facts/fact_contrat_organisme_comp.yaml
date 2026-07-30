@@ -1,0 +1,36 @@
+table: fact_contrat_organisme_comp
+schema: main_facts
+description: Table de faits des contrats de protection sociale (mutuelle, prévoyance, retraite) associés à un contrat de travail. Chaque ligne représente un organisme complémentaire souscrit pour un contrat donné.
+columns:
+  - name: contrat_salarie_id
+    type: uuid
+  - name: nom_contrat
+    type: character varying
+  - name: type_contrat
+    type: character varying
+  - name: ref_contrat
+    type: character varying
+  - name: code_option
+    type: character varying
+  - name: libelle_code_option
+    type: character varying
+  - name: code_population
+    type: character varying
+  - name: libelle_code_population
+    type: character varying
+  - name: type_organisme
+    type: character varying
+  - name: nom_organisme
+    type: character varying
+  - name: souscription_id
+    type: uuid
+  - name: _last_update
+    type: timestamp without time zone
+  - name: _deleted
+    type: timestamp without time zone
+joins:    
+  - columns: contrat_salarie_id
+    source:
+      schema: main_facts
+      table: fact_contrat
+      columns: contrat_id

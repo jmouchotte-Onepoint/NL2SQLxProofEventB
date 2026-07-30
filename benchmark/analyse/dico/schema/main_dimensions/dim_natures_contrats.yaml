@@ -1,0 +1,28 @@
+table: dim_natures_contrats
+schema: main_dimensions
+description: Table des natures juridiques des contrats de travail (ex; CDI, CDD, intérim) en fonction d'un code
+columns:  
+  - name: code
+    type: character varying
+  - name: libelle
+    type: character varying
+values:
+  - CDI (Contrat de travail à durée indéterminée de droit privé)
+  - CDD (Contrat de travail à durée déterminée de droit privé)
+  - Contrat de mission (contrat de travail temporaire)
+  - Contrat à durée indéterminée intermittent
+  - Contrat à durée indéterminée intérimaire
+  - Détachement d'un agent d'une Fonction Publique ne donnant pas lieu à pension (ENCP)
+  - Convention de stage (hors formation professionnelle)
+  - Mandat social
+  - Mandat d'élu
+  - Contrat de travail à durée indéterminée de Chantier ou d'opération
+  - Autre nature de contrat, convention, mandat
+  - Contrat d'engagement maritime à durée indéterminée
+  - Contrat d'engagement maritime à durée déterminée
+joins:
+  - columns: code
+    source:
+      schema: main_facts
+      table: fact_contrat
+      columns: code_nature_contrat

@@ -1,38 +1,122 @@
-schema: main_facts
 table: fact_contrat
-description: Table generique des contrats pour benchmark anonymise
+schema: main_facts
+description: Table de faits centrale des contrats de travail. Relie un salarié à un établissement avec les conditions contractuelles (dates, salaire, nature, CCN, poste).
+gold: true
+columns:
+  - name: situation_contrat_id
+    type: uuid
+  - name: contrat_id
+    type: uuid
+  - name: salarie_id
+    type: uuid
+  - name: numero_contrat
+    type: character varying
+  - name: date_debut_contrat
+    type: date
+  - name: date_fin_previsionnelle
+    type: date
+  - name: date_fin_contrat
+    type: date
+  - name: code_type_contrat
+    type: character varying
+  - name: code_nature_contrat
+    type: character varying
+  - name: code_classification
+    type: character varying
+  - name: libelle_emploi
+    type: character varying
+  - name: code_ccn
+    type: character varying
+  - name: etablissement_rattachement_id
+    type: uuid
+  - name: code_statut_professionnel
+    type: character varying
+  - name: salaire_base_mensuel
+    type: numeric
+  - name: type_remuneration
+    type: character varying
+  - name: temps_travail_mensuel
+    type: numeric
+  - name: taux_travail_mensuel
+    type: numeric
+  - name: code_unite_temps_travail
+    type: character varying
+  - name: date_demande_embauche
+    type: date
+  - name: fin_contrat_id
+    type: uuid
+  - name: date_engagement_procedure_licenciement
+    type: date
+  - name: date_notification_rupture
+    type: date
+  - name: date_signature_convention_rupture
+    type: date
+  - name: duree_contrat_jour
+    type: integer
+  - name: duree_intercontrat_jour
+    type: integer
+  - name: duree_cumulee_contrat_jour
+    type: integer
+  - name: salarie_remplace_id
+    type: uuid
+  - name: code_motif_contrat_cdd
+    type: character varying
+  - name: code_motif_fin_contrat
+    type: character varying
+  - name: souscription_id
+    type: uuid
+  - name: _valid_from
+    type: date
+  - name: _valid_to
+    type: date
+  - name: _deleted
+    type: timestamp without time zone
+    gold: true
+  - name: _last_update
+    type: timestamp without time zone
 joins:
+  - columns: code_type_contrat
+    source:
+      schema: main_dimensions
+      table: dim_types_contrat
+      columns: code
   - columns: salarie_id
     source:
-      schema: core_dimensions
+      schema: main_dimensions
       table: dim_salarie
       columns: salarie_id
   - columns: etablissement_rattachement_id
     source:
-      schema: core_dimensions
+      schema: main_dimensions
       table: dim_etablissement
       columns: etablissement_id
-  - columns: code_type_contrat
+  - columns: code_nature_contrat
     source:
-      schema: ref_data
-      table: ref_code_type_contrat
+      schema: main_dimensions
+      table: dim_natures_contrats
       columns: code
-columns:
-  - name: contrat_id
-    type: bigint
-    gold: true
-  - name: salarie_id
-    type: bigint
-    gold: true
-  - name: etablissement_rattachement_id
-    type: bigint
-    gold: true
-  - name: code_type_contrat
-    type: varchar
-    gold: true
-  - name: taux_travail_mensuel
-    type: numeric
-  - name: _deleted
-    type: timestamp
-  - name: date_fin_previsionnelle
-    type: date
+  - columns: code_unite_temps_travail
+    source:
+      schema: main_dimensions
+      table: dim_unite_mesure_quotite_travail
+      columns: code
+  - columns: code_ccn
+    source:
+      schema: main_dimensions
+      table: dim_conventions_collectives
+      columns: code
+  - columns: code_statut_professionnel
+    source:
+      schema: main_dimensions
+      table: dim_statuts_salaries_conventionnels
+      columns: code
+  - columns: code_motif_fin_contrat
+    source:
+      schema: main_dimensions
+      table: dim_motifs_fin_contrat
+      columns: code
+  - columns: contrat_id
+    source:
+      schema: main_facts
+      table: fact_contrat_organisme_comp
+      columns: contrat_salarie_id

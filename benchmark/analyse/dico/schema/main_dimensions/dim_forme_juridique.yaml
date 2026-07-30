@@ -1,0 +1,10 @@
+table: dim_forme_juridique
+schema: main_dimensions
+description: Table de référence des formes juridiques entreprise. Associe un code à son libellé officiel (ex SAS, SARL, EURL).
+columns:
+  - name: id
+    type: text
+  - name: libelle
+    type: character varying
+  - name: code
+    type: character varying

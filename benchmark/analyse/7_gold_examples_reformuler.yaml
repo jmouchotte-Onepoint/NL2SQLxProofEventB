@@ -1,15 +1,174 @@
-- questionId: 0
-  questions: >
-    Retrieve active apprenticeship contracts and show employee identity fields.
-  total: 1
-  sql: |-
-    select distinct
-      ds.matricule,
-      ds.prenom,
-      ds.nom
-    from main_facts.fact_contrat fc
-    join ref_data.ref_code_type_contrat rct on rct.code = fc.code_type_contrat
-    join core_dimensions.dim_salarie ds on ds.salarie_id = fc.salarie_id
-    where rct.code_family = 'CONTRAT_TYPE'
-    and lower(rct.libelle) like lower('%apprentissage%')
-    and fc._deleted is null;
+-   questionId: 0 
+    questions: >
+        Récupérer la liste des salariés en contrats d'apprentissage arrivant à échéance ce mois-ci, en affichant sans doublon; 
+                    le nom de l'établissement, 
+                    son SIRET, 
+                    le matricule du salarié, 
+                    son prénom,
+                    son nom,
+                    la date de début de contrat,
+                    et la date de fin effective du contrat (date de fin réelle si renseignée, sinon date de fin prévisionnelle).
+                    Pour cela, on sélectionne les contrats
+                        dont le type contient le mot « apprentissage » (libellé du type de contrat),
+                        dont la date de fin (réelle ou prévisionnelle) est dans le même mois que la date du jour, qui ne sont pas marqués comme supprimés (_deleted is null),
+                        en les reliant aux informations de l'établissement, du salarié et aux valeurs externes de niveau de diplôme (même si ces dernières ne sont pas encore exploitées dans le SELECT).
+    total: 1
+    sql: |-
+        select distinct
+            de.nom_etablissement,
+            de.siret,
+            ds.matricule,
+            ds.prenom,
+            ds.nom,
+            fc.date_debut_contrat,
+            coalesce(fc.date_fin_contrat, fc.date_fin_previsionnelle) as date_fin_effective
+        from main_facts.fact_contrat fc 
+        join main_dimensions.dim_types_contrat as dtc on dtc.code = fc.code_type_contrat
+        join main_dimensions.dim_salarie ds on fc.salarie_id = ds.salarie_id
+        join main_dimensions.dim_etablissement de on de.etablissement_id = fc.etablissement_rattachement_id 
+        where lower(dtc.libelle) ilike lower('%apprentissage%')
+        and extract('MONTH' from coalesce(fc.date_fin_contrat, fc.date_fin_previsionnelle)) = extract('MONTH' from now())
+        and fc._deleted is null;
+
+-   questionId: 1 
+    questions: >
+        Obtenir la liste des dossiers (leur raison sociale) qui ont au moins un contrat d'apprentissage prenant fin au cours de l'année en cours. Pour cela, on sélectionne uniquement les contrats;
+                dont le type correspond à un contrat d'apprentissage,
+                dont la date de fin réelle ou prévisionnelle tombe cette année,
+                qui ne sont pas supprimés.
+                Les dossiers concernés sont identifiés à partir des établissements rattachés aux contrats.
+    total: 7
+    sql: |-
+        select distinct
+            dd.raison_sociale
+        from main_facts.fact_contrat fc 
+        join main_dimensions.dim_types_contrat dtc on dtc.code = fc.code_type_contrat
+        join main_dimensions.dim_etablissement de on fc.etablissement_rattachement_id = de.etablissement_id
+        join main_dimensions.dim_dossier dd on dd.dossier_id = de.dossier_id
+        where lower(dtc.libelle) ilike lower('%apprentissage%')
+        and extract('YEAR' from coalesce(fc.date_fin_contrat, fc.date_fin_previsionnelle)) = extract('YEAR' from now())
+        and fc._deleted is null
+
+-   questionId: 2 
+    questions: Pour chaque dossier, on récupère sa raison sociale ainsi que le nombre total de contrats d'apprentissage qui se terminent avant le 30 septembre 2025 (en prenant la date de fin réelle si elle existe, sinon la date prévisionnelle).
+        Seuls les contrats d'apprentissage non supprimés sont pris en compte.
+        Les contrats sont liés aux établissements, ce qui permet de remonter ensuite au dossier correspondant.
+        Le résultat affiche chaque raison sociale une seule fois, accompagnée du nombre de contrats concernés.
+    total: 20
+    sql: |-
+        select distinct
+            dd.raison_sociale,
+            count(distinct fc.contrat_id)
+        from main_facts.fact_contrat fc 
+        join main_dimensions.dim_types_contrat dtc on dtc.code = fc.code_type_contrat
+        join main_dimensions.dim_etablissement de on de.etablissement_id = fc.etablissement_rattachement_id 
+        join main_dimensions.dim_dossier dd on dd.dossier_id = de.dossier_id
+        where lower(dtc.libelle) ilike lower('%apprentissage%')
+        and coalesce(fc.date_fin_contrat, fc.date_fin_previsionnelle)::date < '2025-09-30'::date
+        and fc._deleted is null
+        group by dd.raison_sociale;
+
+-   questionId: 3 
+    questions: > 
+        La requête permet d'obtenir la liste des salariés en CDI à temps plein (100 %), en affichant leur nom, leur prénom, le SIRET de leur établissement et la raison sociale du dossier auquel l’établissement est rattaché.
+        On ne retient que les contrats:
+            dont la nature du contrat correspond à un CDI,
+            avec un taux de travail mensuel égal à 100 %,
+            qui ne sont pas supprimés dans le système.
+        L'information est ordonnée par raison sociale pour faciliter la lecture ou le regroupement par entreprise.  
+    total: 64
+    sql: |-
+        select distinct
+            ds.nom,
+            ds.prenom,
+            de.siret,
+            dd.raison_sociale
+        from main_facts.fact_contrat fc
+        join main_dimensions.dim_natures_contrats dnc on dnc.code = fc.code_nature_contrat
+        join main_dimensions.dim_salarie ds on ds.salarie_id = fc.salarie_id
+        join main_dimensions.dim_etablissement de on de.etablissement_id = fc.etablissement_rattachement_id 
+        join main_dimensions.dim_dossier dd on dd.dossier_id = de.dossier_id 
+        where lower(dnc.libelle) ilike lower('%cdi%')
+        and fc.taux_travail_mensuel = 100
+        and fc._deleted is null
+        order by dd.raison_sociale;
+
+-   questionId: 4
+    questions: La requête permet d'obtenir, pour chaque type de contrat, le nombre total de contrats enregistrés dans le système. 
+        Seuls les contrats non supprimés sont pris en compte.
+        Le résultat affiche donc, pour chaque libellé de type de contrat, le nombre de contrats associés, en regroupant les données par type de contrat.
+    total: 10
+    sql: |-
+        select distinct
+            dtc.libelle,
+            count(distinct fc.contrat_id)
+        from main_facts.fact_contrat fc 
+        join main_dimensions.dim_types_contrat dtc on dtc.code = fc.code_type_contrat
+        where fc._deleted is null
+        group by dtc.libelle
+
+
+-   questionId: 5 
+    questions: >
+        La requête permet d'identifier, pour chaque entreprise, le nombre de salariés placés sous un contrat au forfait jours.
+        Pour chaque entreprise, on récupère son SIREN, sa raison sociale, ainsi que le code et le libellé de la convention collective appliquée.
+        Seuls les contrats non supprimés sont pris en compte, et le filtre porte sur les unités de mesure de temps de travail contenant l'expression « forfait jours ».
+        Les données sont regroupées par entreprise et par convention collective, ce qui permet d'obtenir, pour chaque combinaison, le nombre de salariés concernés.
+    total: 4
+    sql: |-
+        select distinct
+            dd.siren,
+            dd.raison_sociale,
+            dcc.code,
+            dcc.libelle,
+            count(distinct fc.salarie_id)
+        from main_facts.fact_contrat fc 
+        join main_dimensions.dim_unite_mesure_quotite_travail dumqt on dumqt.code = fc.code_unite_temps_travail
+        join main_dimensions.dim_salarie ds on ds.salarie_id = fc.salarie_id
+        join main_dimensions.dim_etablissement de on de.etablissement_id = fc.etablissement_rattachement_id 
+        join main_dimensions.dim_dossier dd on dd.dossier_id = de.dossier_id
+        join main_dimensions.dim_conventions_collectives dcc on dcc.code = de.code_ccn_principale 
+        where lower(dumqt.libelle) ~* lower('forfait ?jours?')
+        and fc._deleted is null
+        group by 
+            dd.siren,
+            dd.raison_sociale,
+            dcc.code,
+            dcc.libelle;
+
+-   questionId: 6 
+    questions: > 
+        La requête permet d'obtenir la liste des salariés qui ne travaillent pas à temps plein, c'est-à-dire dont le taux de travail mensuel est inférieur à 100 %.
+        Pour chaque salarié, on récupère son prénom, son nom, la raison sociale de l'entreprise, le nom de l'établissement auquel il est rattaché, ainsi que son taux de travail mensuel.
+        Seuls les contrats non supprimés sont pris en compte, et les résultats sont triés par raison sociale de l'entreprise.
+    total: 61
+    sql: |-
+        select distinct
+            ds.prenom,
+            ds.nom,
+            dd.raison_sociale,
+            de.nom_etablissement,
+            fc.taux_travail_mensuel
+        from main_facts.fact_contrat fc
+        join main_dimensions.dim_salarie ds on ds.salarie_id = fc.salarie_id
+        join main_dimensions.dim_etablissement de on de.etablissement_id = fc.etablissement_rattachement_id 
+        join main_dimensions.dim_dossier dd on dd.dossier_id = de.dossier_id
+        where fc.taux_travail_mensuel <> 100
+        and fc._deleted is null
+        order by dd.raison_sociale asc
+
+-   questionId: 7
+    questions : >
+        La requête permet d'obtenir la liste des salariés (nom et prénom) ayant un type de contrat associé à un organisme autre qu'une prévoyance ou une mutuelle, et dont le contrat de travail se termine avant le 30 novembre 2025 (en prenant la date réelle de fin si elle existe, sinon la date prévisionnelle).
+        Seuls les contrats non supprimés sont pris en compte, et chaque salarié apparaît une seule fois dans le résultat, même s'il a plusieurs contrats.
+    total: 179
+    sql: |-
+        select distinct
+            ds.nom,
+            ds.prenom
+        from main_facts.fact_contrat_organisme_comp fcoc 
+        join main_facts.fact_contrat fc on fc.contrat_id = fcoc.contrat_salarie_id
+        join main_dimensions.dim_salarie ds on ds.salarie_id = fc.salarie_id 
+        where fcoc.type_contrat not in ('PREVOYANCE', 'MUTUELLE')
+        and coalesce(fc.date_fin_contrat, fc.date_fin_previsionnelle)::date < '2025-11-30'::date
+        and fc._deleted is null;

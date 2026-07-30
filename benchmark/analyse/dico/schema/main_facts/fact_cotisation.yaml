@@ -1,0 +1,42 @@
+table: fact_cotisation
+schema: main_facts
+description: Table de faits des cotisations sociales par bulletin de paie. Contient les bases de cotisation par tranche et les totaux de cotisations salariales, patronales et prélèvements sociaux.
+columns:
+  - name: bulletin_id
+    type: uuid
+  - name: prod_salarie_id
+    type: uuid
+  - name: periode
+    type: date
+  - name: salarie_id
+    type: uuid
+  - name: tranche_a_retraite
+    type: numeric
+  - name: tranche_a_securite_sociale
+    type: numeric
+  - name: tranche_b_securite_sociale
+    type: numeric
+  - name: tranche_2_retraite
+    type: numeric
+  - name: tranche_c_retraite
+    type: numeric
+  - name: base_csg_prelevee
+    type: numeric
+  - name: base_csg_non_prelevee
+    type: numeric
+  - name: total_prelevement_sociaux
+    type: numeric
+  - name: total_cotisations_patronales
+    type: numeric
+  - name: total_cotisations_salariales
+    type: numeric
+  - name: souscription_id
+    type: uuid
+  - name: _last_update
+    type: timestamp without time zone
+joins:
+  - columns: salarie_id
+    source:
+      schema: main_facts
+      table: fact_contrat
+      columns: salarie_id

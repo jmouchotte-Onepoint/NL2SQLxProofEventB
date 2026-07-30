@@ -1,0 +1,14 @@
+table: fact_nature_declaration
+schema: main_facts
+description: Table de faits des mouvements de personnel déclarés par établissement (SIRET). Comptabilise les entrées (embauches, reprises) et sorties (fins de contrat, arrêts) par période.
+columns:
+  - name: siret
+    type: character varying
+  - name: nombre_entrees_embauche_effective
+    type: integer
+  - name: nombre_entrees_reprise_travail
+    type: integer
+  - name: nombre_sorties_arret_travail
+    type: integer
+  - name: nombre_sorties_fin_contrat
+    type: integer

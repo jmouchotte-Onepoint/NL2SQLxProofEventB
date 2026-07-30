@@ -1,0 +1,45 @@
+table: fact_primes_avantages
+schema: main_facts
+description: Table de faits des primes et avantages en nature par bulletin de paie. Regroupe les montants des primes fixes et exceptionnelles, avantages en nature (logement, repas, véhicule, NTIC), intéressement, participation et ancienneté.
+columns:
+  - name: bulletin_id
+    type: uuid
+  - name: prod_salarie_id
+    type: uuid
+  - name: periode
+    type: date
+    gold: true
+  - name: salarie_id
+    type: uuid
+  - name: gain_tepa
+    type: numeric
+  - name: avantage_nature_autres
+    type: numeric
+  - name: avantage_nature_logement
+    type: numeric
+  - name: avantage_nature_repas
+    type: numeric
+  - name: avantage_nature_ntic
+    type: numeric
+  - name: avantage_nature_vehicule
+    type: numeric
+  - name: avantage_nature_total
+    type: numeric
+  - name: interessement_brut
+    type: numeric
+  - name: participation_brut
+    type: numeric
+  - name: total_prime_brute_exception
+    type: numeric
+  - name: total_prime_brute_fixe
+    type: numeric
+  - name: prime_anciennete
+    type: numeric
+  - name: divers_plus
+    type: numeric
+  - name: divers_moins
+    type: numeric
+  - name: souscription_id
+    type: uuid
+  - name: _last_update
+    type: timestamp without time zone

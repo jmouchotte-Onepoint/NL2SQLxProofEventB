@@ -1,0 +1,73 @@
+table: dim_salarie
+schema: main_dimensions
+description: Table centrale des salariés. Contient des informations personnelles, administratives et contractuelles des salariés
+gold: true
+columns:
+  - name: salarie_id
+    gold: true #ADD
+    type: uuid
+  - name: situation_salarie_id
+    type: uuid
+  - name: matricule
+    type: character varying
+    gold: true
+  - name: nom
+    type: character varying
+    gold: true
+  - name: nom_naissance
+    type: character varying
+  - name: prenom
+    type: character varying
+    gold: true
+  - name: situation_familiale
+    type: character varying
+  - name: type_titre_sejour
+    type: character varying
+  - name: date_debut_titre_sejour
+    type: date
+  - name: date_fin_titre_sejour
+    type: date
+  - name: nationalite
+    type: character varying
+  - name: sexe
+    type: character varying
+  - name: date_naissance
+    type: date
+  - name: age
+    type: bigint
+  - name: numero_secu
+    type: character varying
+  - name: statut_creation
+    type: character varying
+  - name: date_creation
+    type: timestamp without time zone
+  - name: souscription_id
+    type: uuid
+  - name: _valid_from
+    type: date
+  - name: _valid_to
+    type: date
+  - name: _last_update
+    type: timestamp without time zone
+  - name: adresse
+    type: character varying
+  - name: complement_adresse
+    type: character varying
+  - name: code_postal
+    type: character varying
+  - name: ville
+    type: character varying
+  - name: pays
+    type: character varying
+  - name: telephone
+    type: character varying
+  - name: email
+    type: character varying
+  - name: _deleted
+    type: timestamp without time zone
+joins:
+  - columns: salarie_id
+    source:
+      table: fact_contrat
+      schema: main_facts
+      columns: salarie_id

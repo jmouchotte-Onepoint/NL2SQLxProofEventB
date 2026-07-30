@@ -1,0 +1,8 @@
+table: dim_secteur_activite
+schema: main_dimensions
+description: Table de référence des secteurs activité économique (codes NAF/APE). Associe un code à son libellé officiel INSEE.
+columns:
+  - name: code
+    type: character varying
+  - name: libelle
+    type: character varying

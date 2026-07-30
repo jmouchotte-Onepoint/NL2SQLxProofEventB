@@ -1,0 +1,1029 @@
+main_facts.fact_contrat:
+  table: fact_contrat
+  schema: main_facts
+  description: Table de faits centrale des contrats de travail. Relie un salarié à
+    un établissement avec les conditions contractuelles (dates, salaire, nature, CCN,
+    poste).
+  gold: true
+  columns:
+    contrat_id:
+      name: main_facts.fact_contrat.contrat_id
+      type: uuid
+      description: Identifiant unique du contrat de travail
+    salarie_id:
+      name: main_facts.fact_contrat.salarie_id
+      type: uuid
+      description: Identifiant unique du salarié
+    numero_contrat:
+      name: main_facts.fact_contrat.numero_contrat
+      type: character varying
+      description: Numéro unique du contrat de travail, utilisé comme référence métier
+        visible
+    date_debut_contrat:
+      name: main_facts.fact_contrat.date_debut_contrat
+      type: date
+      description: Date entrée en vigueur du contrat de travail
+    date_fin_previsionnelle:
+      name: main_facts.fact_contrat.date_fin_previsionnelle
+      type: date
+      description: Date de fin initialement prévue du contrat, pertinente notamment
+        pour les CDD
+    date_fin_contrat:
+      name: main_facts.fact_contrat.date_fin_contrat
+      type: date
+      description: Date de fin effective du contrat, pouvant différer de la date prévisionnelle
+    code_type_contrat:
+      name: main_facts.fact_contrat.code_type_contrat
+      type: character varying
+      description: Code à 2 chiffres identifiant un type de contrat de travail
+    code_nature_contrat:
+      name: main_facts.fact_contrat.code_nature_contrat
+      type: character varying
+      description: Code à 2 chiffres identifiant la nature juridique du contrat
+    libelle_emploi:
+      name: main_facts.fact_contrat.libelle_emploi
+      type: character varying
+      description: Intitulé du poste occupé par le salarié tel que défini dans le
+        contrat de travail
+    code_ccn:
+      name: main_facts.fact_contrat.code_ccn
+      type: character varying
+      description: Code à 4 chiffres identifiant une convention collective nationale
+        (CCN)
+    etablissement_rattachement_id:
+      name: main_facts.fact_contrat.etablissement_rattachement_id
+      type: uuid
+      description: Identifiant établissement auquel le salarié est administrativement
+        rattaché pour exécution de son contrat
+    salaire_base_mensuel:
+      name: main_facts.fact_contrat.salaire_base_mensuel
+      type: numeric
+      description: Montant brut mensuel de base prévu au contrat, hors primes et éléments
+        variables
+    taux_travail_mensuel:
+      name: main_facts.fact_contrat.taux_travail_mensuel
+      type: numeric
+      description: Taux de travail d'un salarié (taux pleins, temps partielle)
+    code_unite_temps_travail:
+      name: main_facts.fact_contrat.code_unite_temps_travail
+      type: character varying
+      description: Code à 2 chiffres de l'unité de mesure du temps de travail (heure,
+        journée, forfait jour, forfait heure, pige, vacation, etc)
+    souscription_id:
+      name: main_facts.fact_contrat.souscription_id
+      type: uuid
+      description: Identifiant de la souscription associée à entité (salarié, établissement
+        ou contrat)
+    _deleted:
+      name: main_facts.fact_contrat._deleted
+      type: timestamp without time zone
+      description: Timestamp de suppression logique de enregistrement Si renseigné,
+        la ligne est considérée comme supprimée mais conservée en base pour lhistorique
+  joins:
+    code_type_contrat:
+      name: main_facts.fact_contrat.code_type_contrat
+      source: main_dimensions.dim_types_contrat
+      sourceName: main_dimensions.dim_types_contrat.code
+    salarie_id:
+      name: main_facts.fact_contrat.salarie_id
+      source: main_dimensions.dim_salarie
+      sourceName: main_dimensions.dim_salarie.salarie_id
+    etablissement_rattachement_id:
+      name: main_facts.fact_contrat.etablissement_rattachement_id
+      source: main_dimensions.dim_etablissement
+      sourceName: main_dimensions.dim_etablissement.etablissement_id
+    code_nature_contrat:
+      name: main_facts.fact_contrat.code_nature_contrat
+      source: main_dimensions.dim_natures_contrats
+      sourceName: main_dimensions.dim_natures_contrats.code
+    code_unite_temps_travail:
+      name: main_facts.fact_contrat.code_unite_temps_travail
+      source: main_dimensions.dim_unite_mesure_quotite_travail
+      sourceName: main_dimensions.dim_unite_mesure_quotite_travail.code
+    code_ccn:
+      name: main_facts.fact_contrat.code_ccn
+      source: main_dimensions.dim_conventions_collectives
+      sourceName: main_dimensions.dim_conventions_collectives.code
+    code_statut_professionnel:
+      name: main_facts.fact_contrat.code_statut_professionnel
+      source: main_dimensions.dim_statuts_salaries_conventionnels
+      sourceName: main_dimensions.dim_statuts_salaries_conventionnels.code
+    code_motif_fin_contrat:
+      name: main_facts.fact_contrat.code_motif_fin_contrat
+      source: main_dimensions.dim_motifs_fin_contrat
+      sourceName: main_dimensions.dim_motifs_fin_contrat.code
+    contrat_id:
+      name: main_facts.fact_contrat.contrat_id
+      source: main_facts.fact_contrat_organisme_comp
+      sourceName: main_facts.fact_contrat_organisme_comp.contrat_salarie_id
+main_facts.fact_absence_bulletin:
+  table: fact_absence_bulletin
+  schema: main_facts
+  description: Table de faits agrégée des absences par bulletin de paie et par salarié.
+    Regroupe les totaux heures et jours absence par catégorie (maladie, maternité,
+    paternité, accident, etc.) pour une période de paie donnée.
+  columns:
+    bulletin_id:
+      name: main_facts.fact_absence_bulletin.bulletin_id
+      type: uuid
+      description: Identifiant unique du bulletin de paie auquel est rattaché enregistrement
+    periode:
+      name: main_facts.fact_absence_bulletin.periode
+      type: date
+      gold: true
+      description: Mois de paie concerné par enregistrement, exprimé au premier jour
+        du mois
+    salarie_id:
+      name: main_facts.fact_absence_bulletin.salarie_id
+      type: uuid
+      description: Identifiant unique du salarié
+    souscription_id:
+      name: main_facts.fact_absence_bulletin.souscription_id
+      type: uuid
+      description: Identifiant de la souscription associée à entité (salarié, établissement
+        ou contrat)
+    _deleted:
+      name: main_facts.fact_absence_bulletin._deleted
+      type: timestamp without time zone
+      description: Timestamp de suppression logique de enregistrement Si renseigné,
+        la ligne est considérée comme supprimée mais conservée en base pour lhistorique
+  joins:
+    salarie_id:
+      name: main_facts.fact_absence_bulletin.salarie_id
+      source: main_dimensions.dim_salarie
+      sourceName: main_dimensions.dim_salarie.salarie_id
+main_facts.fact_exoneration_bulletin:
+  table: fact_exoneration_bulletin
+  schema: main_facts
+  description: Table de faits des exonérations de cotisations par bulletin de paie.
+    Contient les montants des réductions et exonérations appliquées (Fillon, heures
+    supplémentaires, ZRR).
+  columns:
+    bulletin_id:
+      name: main_facts.fact_exoneration_bulletin.bulletin_id
+      type: uuid
+      description: Identifiant unique du bulletin de paie auquel est rattaché enregistrement
+    souscription_id:
+      name: main_facts.fact_exoneration_bulletin.souscription_id
+      type: uuid
+      description: Identifiant de la souscription associée à entité (salarié, établissement
+        ou contrat)
+    _deleted:
+      name: main_facts.fact_exoneration_bulletin._deleted
+      type: timestamp without time zone
+      description: Timestamp de suppression logique de enregistrement Si renseigné,
+        la ligne est considérée comme supprimée mais conservée en base pour lhistorique
+  joins:
+    salarie_id:
+      name: main_facts.fact_exoneration_bulletin.salarie_id
+      source: main_facts.fact_contrat
+      sourceName: main_facts.fact_contrat.salarie_id
+main_facts.fact_infos_paie:
+  table: fact_infos_paie
+  schema: main_facts
+  description: Table de faits centrale des informations de paie par bulletin. Contient
+    les montants clés du bulletin (salaire brut, net imposable, net à payer, cotisations,
+    prélèvement à la source) pour chaque salarié et chaque période.
+  columns:
+    bulletin_id:
+      name: main_facts.fact_infos_paie.bulletin_id
+      type: uuid
+      description: Identifiant unique du bulletin de paie auquel est rattaché enregistrement
+    periode:
+      name: main_facts.fact_infos_paie.periode
+      type: date
+      gold: true
+      description: Mois de paie concerné par enregistrement, exprimé au premier jour
+        du mois
+    salarie_id:
+      name: main_facts.fact_infos_paie.salarie_id
+      type: uuid
+      description: Identifiant unique du salarié
+    souscription_id:
+      name: main_facts.fact_infos_paie.souscription_id
+      type: uuid
+      description: Identifiant de la souscription associée à entité (salarié, établissement
+        ou contrat)
+    _deleted:
+      name: main_facts.fact_infos_paie._deleted
+      type: timestamp without time zone
+      description: Timestamp de suppression logique de enregistrement Si renseigné,
+        la ligne est considérée comme supprimée mais conservée en base pour lhistorique
+  joins:
+    salarie_id:
+      name: main_facts.fact_infos_paie.salarie_id
+      source: main_facts.fact_contrat
+      sourceName: main_facts.fact_contrat.salarie_id
+main_facts.fact_nature_declaration:
+  table: fact_nature_declaration
+  schema: main_facts
+  description: Table de faits des mouvements de personnel déclarés par établissement
+    (SIRET). Comptabilise les entrées (embauches, reprises) et sorties (fins de contrat,
+    arrêts) par période.
+  columns:
+    siret:
+      name: main_facts.fact_nature_declaration.siret
+      type: character varying
+      description: Numéro SIRET établissement sur 14 chiffres (SIREN 9 chiffres +
+        NIC 5 chiffres) Identifiant légal unique établissement
+  joins: {}
+main_facts.fact_presence_bulletin:
+  table: fact_presence_bulletin
+  schema: main_facts
+  description: Table de faits des éléments de présence et de temps de travail par
+    bulletin de paie. Contient les heures théoriques, travaillées, supplémentaires,
+    complémentaires et les jours travaillés par salarié et par période.
+  columns:
+    bulletin_id:
+      name: main_facts.fact_presence_bulletin.bulletin_id
+      type: uuid
+      description: Identifiant unique du bulletin de paie auquel est rattaché enregistrement
+    periode:
+      name: main_facts.fact_presence_bulletin.periode
+      type: date
+      gold: true
+      description: Mois de paie concerné par enregistrement, exprimé au premier jour
+        du mois
+    salarie_id:
+      name: main_facts.fact_presence_bulletin.salarie_id
+      type: uuid
+      description: Identifiant unique du salarié
+    souscription_id:
+      name: main_facts.fact_presence_bulletin.souscription_id
+      type: uuid
+      description: Identifiant de la souscription associée à entité (salarié, établissement
+        ou contrat)
+    _deleted:
+      name: main_facts.fact_presence_bulletin._deleted
+      type: timestamp without time zone
+      description: Timestamp de suppression logique de enregistrement Si renseigné,
+        la ligne est considérée comme supprimée mais conservée en base pour lhistorique
+  joins:
+    salarie_id:
+      name: main_facts.fact_presence_bulletin.salarie_id
+      source: main_facts.fact_absence_bulletin
+      sourceName: main_facts.fact_absence_bulletin.salarie_id
+main_facts.fact_conges_bulletin:
+  table: fact_conges_bulletin
+  schema: main_facts
+  description: Table de faits des congés payés et RTT par bulletin de paie. Contient
+    les cumuls acquis, pris et les soldes de CP et RTT sur les périodes N, N-1 et
+    N-2 pour chaque salarié.
+  columns:
+    bulletin_id:
+      name: main_facts.fact_conges_bulletin.bulletin_id
+      type: uuid
+      description: Identifiant unique du bulletin de paie auquel est rattaché enregistrement
+    periode:
+      name: main_facts.fact_conges_bulletin.periode
+      type: date
+      description: Mois de paie concerné par enregistrement, exprimé au premier jour
+        du mois
+    salarie_id:
+      name: main_facts.fact_conges_bulletin.salarie_id
+      type: uuid
+      description: Identifiant unique du salarié
+    souscription_id:
+      name: main_facts.fact_conges_bulletin.souscription_id
+      type: uuid
+      description: Identifiant de la souscription associée à entité (salarié, établissement
+        ou contrat)
+  joins:
+    salarie_id:
+      name: main_facts.fact_conges_bulletin.salarie_id
+      source: main_dimensions.dim_salarie
+      sourceName: main_dimensions.dim_salarie.salarie_id
+main_facts.fact_cotisation:
+  table: fact_cotisation
+  schema: main_facts
+  description: Table de faits des cotisations sociales par bulletin de paie. Contient
+    les bases de cotisation par tranche et les totaux de cotisations salariales, patronales
+    et prélèvements sociaux.
+  columns:
+    bulletin_id:
+      name: main_facts.fact_cotisation.bulletin_id
+      type: uuid
+      description: Identifiant unique du bulletin de paie auquel est rattaché enregistrement
+    periode:
+      name: main_facts.fact_cotisation.periode
+      type: date
+      description: Mois de paie concerné par enregistrement, exprimé au premier jour
+        du mois
+    salarie_id:
+      name: main_facts.fact_cotisation.salarie_id
+      type: uuid
+      description: Identifiant unique du salarié
+    souscription_id:
+      name: main_facts.fact_cotisation.souscription_id
+      type: uuid
+      description: Identifiant de la souscription associée à entité (salarié, établissement
+        ou contrat)
+  joins:
+    salarie_id:
+      name: main_facts.fact_cotisation.salarie_id
+      source: main_facts.fact_contrat
+      sourceName: main_facts.fact_contrat.salarie_id
+main_facts.fact_contrat_organisme_comp:
+  table: fact_contrat_organisme_comp
+  schema: main_facts
+  description: Table de faits des contrats de protection sociale (mutuelle, prévoyance,
+    retraite) associés à un contrat de travail. Chaque ligne représente un organisme
+    complémentaire souscrit pour un contrat donné.
+  columns:
+    contrat_salarie_id:
+      name: main_facts.fact_contrat_organisme_comp.contrat_salarie_id
+      type: uuid
+      description: Identifiant du contrat de travail auquel est rattaché organisme
+        complémentaire
+    nom_contrat:
+      name: main_facts.fact_contrat_organisme_comp.nom_contrat
+      type: character varying
+      description: Nom commercial du contrat de protection sociale souscrit (mutuelle,
+        prévoyance, retraite)
+    type_contrat:
+      name: main_facts.fact_contrat_organisme_comp.type_contrat
+      type: character varying
+      description: Type contrat de travail (organisme, apprentissage, cdi, cdd)
+    ref_contrat:
+      name: main_facts.fact_contrat_organisme_comp.ref_contrat
+      type: character varying
+      description: Référence alphanumérique unique du contrat de protection sociale
+        auprès organisme assureur
+    type_organisme:
+      name: main_facts.fact_contrat_organisme_comp.type_organisme
+      type: character varying
+      description: Catégorie organisme assureur
+    nom_organisme:
+      name: main_facts.fact_contrat_organisme_comp.nom_organisme
+      type: character varying
+      description: Nom organisme assureur ou de protection sociale (mutuelle, institution
+        de prévoyance, caisse de retraite)
+    souscription_id:
+      name: main_facts.fact_contrat_organisme_comp.souscription_id
+      type: uuid
+      description: Identifiant de la souscription associée à entité (salarié, établissement
+        ou contrat)
+    _deleted:
+      name: main_facts.fact_contrat_organisme_comp._deleted
+      type: timestamp without time zone
+      description: Timestamp de suppression logique de enregistrement Si renseigné,
+        la ligne est considérée comme supprimée mais conservée en base pour lhistorique
+  joins:
+    contrat_salarie_id:
+      name: main_facts.fact_contrat_organisme_comp.contrat_salarie_id
+      source: main_facts.fact_contrat
+      sourceName: main_facts.fact_contrat.contrat_id
+main_facts.fact_absence:
+  table: fact_absence
+  schema: main_facts
+  description: Table de faits des absences déclarées par salarié. Chaque ligne représente
+    une période absence avec ses dates, son type, et les indicateurs de maintien de
+    salaire et de jours associés.
+  columns:
+    id:
+      name: main_facts.fact_absence.id
+      type: uuid
+      description: Identifiant unique enregistrement (clé primaire UUID)
+    salarie_id:
+      name: main_facts.fact_absence.salarie_id
+      type: uuid
+      description: Identifiant unique du salarié
+    periode_debut:
+      name: main_facts.fact_absence.periode_debut
+      type: date
+      description: Date de début des abscences des salariés absents en contrat
+    nb_jours_calendaires:
+      name: main_facts.fact_absence.nb_jours_calendaires
+      type: numeric
+      description: Nombre de jour calendaires des absences des salariés absents
+    souscription_id:
+      name: main_facts.fact_absence.souscription_id
+      type: uuid
+      description: Identifiant de la souscription associée à entité (salarié, établissement
+        ou contrat)
+    _deleted:
+      name: main_facts.fact_absence._deleted
+      type: timestamp without time zone
+      description: Timestamp de suppression logique de enregistrement Si renseigné,
+        la ligne est considérée comme supprimée mais conservée en base pour lhistorique
+  joins:
+    salarie_id:
+      name: main_facts.fact_absence.salarie_id
+      source: main_dimensions.dim_salarie
+      sourceName: main_dimensions.dim_salarie.salarie_id
+    code_absence:
+      name: main_facts.fact_absence.code_absence
+      source: main_dimensions.dim_type_absence
+      sourceName: main_dimensions.dim_type_absence.code
+main_facts.fact_primes_avantages:
+  table: fact_primes_avantages
+  schema: main_facts
+  description: Table de faits des primes et avantages en nature par bulletin de paie.
+    Regroupe les montants des primes fixes et exceptionnelles, avantages en nature
+    (logement, repas, véhicule, NTIC), intéressement, participation et ancienneté.
+  columns:
+    bulletin_id:
+      name: main_facts.fact_primes_avantages.bulletin_id
+      type: uuid
+      description: Identifiant unique du bulletin de paie auquel est rattaché enregistrement
+    periode:
+      name: main_facts.fact_primes_avantages.periode
+      type: date
+      gold: true
+      description: Mois de paie concerné par enregistrement, exprimé au premier jour
+        du mois
+    salarie_id:
+      name: main_facts.fact_primes_avantages.salarie_id
+      type: uuid
+      description: Identifiant unique du salarié
+    souscription_id:
+      name: main_facts.fact_primes_avantages.souscription_id
+      type: uuid
+      description: Identifiant de la souscription associée à entité (salarié, établissement
+        ou contrat)
+  joins: {}
+main_dimensions.dim_natures_contrats:
+  table: dim_natures_contrats
+  schema: main_dimensions
+  description: Table des natures juridiques des contrats de travail (ex; CDI, CDD,
+    intérim) en fonction d'un code
+  columns:
+    code:
+      name: main_dimensions.dim_natures_contrats.code
+      type: character varying
+      description: Code à 2 ou 3 chiffres identifiant représentant une catégorie ou
+        une valeur de référence Sert de clé de liaison entre les tables
+    libelle:
+      name: main_dimensions.dim_natures_contrats.libelle
+      type: character varying
+      description: Description textuelle lisible associée à un code de référence Représente
+        la signification métier de la valeur codifiée
+  values:
+    - CDI (Contrat de travail à durée indéterminée de droit privé)
+    - CDD (Contrat de travail à durée déterminée de droit privé)
+    - Contrat de mission (contrat de travail temporaire)
+    - Contrat à durée indéterminée intermittent
+    - Contrat à durée indéterminée intérimaire
+    - Détachement d'un agent d'une Fonction Publique ne donnant pas lieu à pension (ENCP)
+    - Convention de stage (hors formation professionnelle)
+    - Mandat social
+    - Mandat d'élu
+    - Contrat de travail à durée indéterminée de Chantier ou d'opération
+    - Autre nature de contrat, convention, mandat
+    - Contrat d'engagement maritime à durée indéterminée
+    - Contrat d'engagement maritime à durée déterminée
+  joins:
+    code:
+      name: main_dimensions.dim_natures_contrats.code
+      source: main_facts.fact_contrat
+      sourceName: main_facts.fact_contrat.code_nature_contrat
+main_dimensions.dim_forme_juridique:
+  table: dim_forme_juridique
+  schema: main_dimensions
+  description: Table de référence des formes juridiques entreprise. Associe un code
+    à son libellé officiel (ex SAS, SARL, EURL).
+  columns:
+    id:
+      name: main_dimensions.dim_forme_juridique.id
+      type: text
+      description: Identifiant unique enregistrement (clé primaire UUID)
+    libelle:
+      name: main_dimensions.dim_forme_juridique.libelle
+      type: character varying
+      description: Description textuelle lisible associée à un code de référence Représente
+        la signification métier de la valeur codifiée
+    code:
+      name: main_dimensions.dim_forme_juridique.code
+      type: character varying
+      description: Code à 2 ou 3 chiffres identifiant représentant une catégorie ou
+        une valeur de référence Sert de clé de liaison entre les tables
+  joins: {}
+main_dimensions.dim_types_contrat:
+  schema: main_dimensions
+  table: dim_types_contrat
+  description: Table de référence listant les types de contrats de travail. Chaque
+    entrée associe un code à 2 chiffres à son libellé métier. Utilisée en jointure
+    depuis fact_contrat via code_type_contrat.
+  columns:
+    code:
+      name: main_dimensions.dim_types_contrat.code
+      type: character varying
+      description: Code à 2 ou 3 chiffres identifiant représentant une catégorie ou
+        une valeur de référence Sert de clé de liaison entre les tables
+    libelle:
+      name: main_dimensions.dim_types_contrat.libelle
+      type: character varying
+      description: Description textuelle lisible associée à un code de référence Représente
+        la signification métier de la valeur codifiée
+  joins:
+    code:
+      name: main_dimensions.dim_types_contrat.code
+      source: main_facts.fact_contrat
+      sourceName: main_facts.fact_contrat.code_type_contrat
+main_dimensions.dim_etablissement:
+  table: dim_etablissement
+  schema: main_dimensions
+  description: Table des informations d'un établissement associé à un dossier, un
+    identifiant de la situation de établissement
+  gold: true
+  columns:
+    dossier_id:
+      name: main_dimensions.dim_etablissement.dossier_id
+      type: uuid
+      description: Identifiant d'un dossier employeur et un établissement d'une entreprise
+    nom_etablissement:
+      name: main_dimensions.dim_etablissement.nom_etablissement
+      type: character varying
+      description: Nom commercial ou dénomination de établissement
+    siret:
+      name: main_dimensions.dim_etablissement.siret
+      type: character varying
+      description: Numéro SIRET établissement sur 14 chiffres (SIREN 9 chiffres +
+        NIC 5 chiffres) Identifiant légal unique établissement
+    adresse:
+      name: main_dimensions.dim_etablissement.adresse
+      type: character varying
+      description: Adresse principale du domicile du salarié (numéro et rue)
+    code_postal:
+      name: main_dimensions.dim_etablissement.code_postal
+      type: character varying
+      description: Code postal du domicile ou établissement
+    ville:
+      name: main_dimensions.dim_etablissement.ville
+      type: character varying
+      description: Ville du domicile du salarié ou de localisation établissement
+    code_pays:
+      name: main_dimensions.dim_etablissement.code_pays
+      type: character varying
+      description: Code pays au format sur 2 lettres
+    code_secteur_activite:
+      name: main_dimensions.dim_etablissement.code_secteur_activite
+      type: character varying
+      description: Code NAF/APE de établissement sur 4 chiffres + 1 lettre, attribué
+        par INSEE pour identifier le secteur activité principal
+    libelle_secteur_activite:
+      name: main_dimensions.dim_etablissement.libelle_secteur_activite
+      type: character varying
+      description: Libellé officiel du secteur activité correspondant au code NAF
+        établissement
+    code_ccn_principale:
+      name: main_dimensions.dim_etablissement.code_ccn_principale
+      type: character varying
+      description: Code à 4 chiffres de la convention collective nationale principale
+        applicable établissement
+    code_ccn_autre:
+      name: main_dimensions.dim_etablissement.code_ccn_autre
+      type: ARRAY
+      description: Code à 4 chiffres de la convention collective applicables, lorsqu
+        une CCN principale ne couvre pas ensemble des salariés
+    mode_reglement_salaires:
+      name: main_dimensions.dim_etablissement.mode_reglement_salaires
+      type: character varying
+      description: Mode de paiement des salaires utilisé par établissement
+    etablissement_id:
+      name: main_dimensions.dim_etablissement.etablissement_id
+      gold: true
+      type: uuid
+      description: Identifiant unique de établissement
+    souscription_id:
+      name: main_dimensions.dim_etablissement.souscription_id
+      type: uuid
+      description: Identifiant de la souscription associée à entité (salarié, établissement
+        ou contrat)
+    regime_ss:
+      name: main_dimensions.dim_etablissement.regime_ss
+      type: character varying
+      description: Régime de sécurité sociale applicable à établissement
+  joins:
+    dossier_id:
+      name: main_dimensions.dim_etablissement.dossier_id
+      source: main_dimensions.dim_dossier
+      sourceName: main_dimensions.dim_dossier.dossier_id
+    code_ccn_principale:
+      name: main_dimensions.dim_etablissement.code_ccn_principale
+      source: main_dimensions.dim_conventions_collectives
+      sourceName: main_dimensions.dim_conventions_collectives.code
+    etablissement_id:
+      name: main_dimensions.dim_etablissement.etablissement_id
+      source: main_facts.fact_contrat
+      sourceName: main_facts.fact_contrat.etablissement_rattachement_id
+main_dimensions.dim_unite_mesure_quotite_travail:
+  table: dim_unite_mesure_quotite_travail
+  schema: main_dimensions
+  description: Table de référence des unités de mesure du temps de travail (ex heures,
+    jours). Associe un code à 2 chiffres à son libellé descriptif.
+  columns:
+    code:
+      name: main_dimensions.dim_unite_mesure_quotite_travail.code
+      type: character varying
+      description: Code à 2 ou 3 chiffres identifiant représentant une catégorie ou
+        une valeur de référence Sert de clé de liaison entre les tables
+    libelle:
+      name: main_dimensions.dim_unite_mesure_quotite_travail.libelle
+      type: character varying
+      description: Description textuelle lisible associée à un code de référence Représente
+        la signification métier de la valeur codifiée
+  joins:
+    code:
+      name: main_dimensions.dim_unite_mesure_quotite_travail.code
+      source: main_facts.fact_contrat
+      sourceName: main_facts.fact_contrat.code_unite_temps_travail
+main_dimensions.dim_statuts_salaries_conventionnels:
+  table: dim_statuts_salaries_conventionnels
+  schema: main_dimensions
+  description: Table de référence des statuts salariés définis par les conventions
+    collectives (ex cadre, non-cadre, agent de maîtrise). Associe un code à son libellé
+    conventionnel.
+  columns:
+    code:
+      name: main_dimensions.dim_statuts_salaries_conventionnels.code
+      type: character varying
+      description: Code à 2 ou 3 chiffres identifiant représentant une catégorie ou
+        une valeur de référence Sert de clé de liaison entre les tables
+    libelle:
+      name: main_dimensions.dim_statuts_salaries_conventionnels.libelle
+      type: character varying
+      description: Description textuelle lisible associée à un code de référence Représente
+        la signification métier de la valeur codifiée
+  joins:
+    code:
+      name: main_dimensions.dim_statuts_salaries_conventionnels.code
+      source: main_facts.fact_contrat
+      sourceName: main_facts.fact_contrat.code_statut_professionnel
+main_dimensions.dim_motifs_fin_contrat:
+  table: dim_motifs_fin_contrat
+  schema: main_dimensions
+  description: Table de référence des motifs de fin de contrat de travail. Associe
+    un code à son libellé décrivant la cause de rupture ou de fin du contrat (démission,
+    licenciement, rupture conventionnelle, etc.).
+  columns:
+    code:
+      name: main_dimensions.dim_motifs_fin_contrat.code
+      type: character varying
+      description: Code à 2 ou 3 chiffres identifiant représentant une catégorie ou
+        une valeur de référence Sert de clé de liaison entre les tables
+    libelle:
+      name: main_dimensions.dim_motifs_fin_contrat.libelle
+      type: character varying
+      description: Description textuelle lisible associée à un code de référence Représente
+        la signification métier de la valeur codifiée
+  joins:
+    code:
+      name: main_dimensions.dim_motifs_fin_contrat.code
+      source: main_facts.fact_contrat
+      sourceName: main_facts.fact_contrat.code_motif_fin_contrat
+main_dimensions.dim_motif_recours:
+  table: dim_motif_recours
+  schema: main_dimensions
+  description: Table de référence des motifs de recours au CDD ou intérim. Associe
+    un code à son libellé justifiant le recours à un contrat temporaire.
+  columns:
+    code:
+      name: main_dimensions.dim_motif_recours.code
+      type: character varying
+      description: Code à 2 ou 3 chiffres identifiant représentant une catégorie ou
+        une valeur de référence Sert de clé de liaison entre les tables
+    libelle:
+      name: main_dimensions.dim_motif_recours.libelle
+      type: character varying
+      description: Description textuelle lisible associée à un code de référence Représente
+        la signification métier de la valeur codifiée
+  joins: {}
+main_dimensions.dim_conventions_collectives:
+  table: dim_conventions_collectives
+  schema: main_dimensions
+  description: Table de référence des conventions collectives nationales (CCN). Contient
+    le code à 4 chiffres, le libellé officiel et la date de début de validité. Permet
+    de gérer les versions successives d'une même CCN.
+  columns:
+    code:
+      name: main_dimensions.dim_conventions_collectives.code
+      type: character varying
+      description: Code à 2 ou 3 chiffres identifiant représentant une catégorie ou
+        une valeur de référence Sert de clé de liaison entre les tables
+    libelle:
+      name: main_dimensions.dim_conventions_collectives.libelle
+      type: character varying
+      description: Description textuelle lisible associée à un code de référence Représente
+        la signification métier de la valeur codifiée
+    validity_start_date:
+      name: main_dimensions.dim_conventions_collectives.validity_start_date
+      type: date
+      description: Date à partir de laquelle une convention collective est applicable
+        Permet de gérer les versions successives dune même CCN
+  joins:
+    code:
+      name: main_dimensions.dim_conventions_collectives.code
+      source: main_dimensions.dim_etablissement
+      sourceName: main_dimensions.dim_etablissement.code_ccn_principale
+main_dimensions.dim_dossier:
+  table: dim_dossier
+  schema: main_dimensions
+  description: Table représentant le dossier employeur géré par une agence. Regroupe
+    les informations légales et administratives entreprise (raison sociale, siren,
+    forme juridique, agence responsable)
+  gold: true
+  columns:
+    dossier_id:
+      name: main_dimensions.dim_dossier.dossier_id
+      type: uuid
+      description: Identifiant d'un dossier employeur et un établissement d'une entreprise
+    situation_dossier_id:
+      name: main_dimensions.dim_dossier.situation_dossier_id
+      type: uuid
+      description: Identifiant représentant état courant du dossier
+    agence_id:
+      name: main_dimensions.dim_dossier.agence_id
+      type: uuid
+      description: Identifiant de agence gestionnaire
+    nom_agence:
+      name: main_dimensions.dim_dossier.nom_agence
+      type: character varying
+      description: Nom agence de gestion sociale responsable du dossier employeur
+    gp_responsable_id:
+      name: main_dimensions.dim_dossier.gp_responsable_id
+      type: uuid
+      description: Identifiant du gestionnaire de paie responsable du dossier
+    employeur_id:
+      name: main_dimensions.dim_dossier.employeur_id
+      type: uuid
+      description: Identifiant unique employeur au sein du système
+    forme_juridique:
+      name: main_dimensions.dim_dossier.forme_juridique
+      type: text
+      description: Forme juridique employeur
+    code_forme_juridique:
+      name: main_dimensions.dim_dossier.code_forme_juridique
+      type: character varying
+      description: Code court identifiant la forme juridique de employeur
+    libelle_forme_juridique:
+      name: main_dimensions.dim_dossier.libelle_forme_juridique
+      type: character varying
+      description: Libellé complet de la forme juridique de employeur
+    numero:
+      name: main_dimensions.dim_dossier.numero
+      type: character varying
+      description: Numéro unique identifiant le dossier, utilisé comme référence métier
+        visible
+    raison_sociale:
+      name: main_dimensions.dim_dossier.raison_sociale
+      type: character varying
+      description: Dénomination entreprise / raison sociale enregistrée au registre
+        du commerce
+    siren:
+      name: main_dimensions.dim_dossier.siren
+      type: character varying
+      description: Numéro de siren pour les entreprises
+    statut_creation:
+      name: main_dimensions.dim_dossier.statut_creation
+      type: character varying
+      description: Identifiant de la souscription liée à la création du dossier Représente
+        état initial du dossier lors de son ouverture
+    souscription_id:
+      name: main_dimensions.dim_dossier.souscription_id
+      type: uuid
+      description: Identifiant de la souscription associée à entité (salarié, établissement
+        ou contrat)
+    _deleted:
+      name: main_dimensions.dim_dossier._deleted
+      type: timestamp without time zone
+      description: Timestamp de suppression logique de enregistrement Si renseigné,
+        la ligne est considérée comme supprimée mais conservée en base pour lhistorique
+  joins:
+    code_forme_juridique:
+      name: main_dimensions.dim_dossier.code_forme_juridique
+      source: main_dimensions.dim_forme_juridique
+      sourceName: main_dimensions.dim_forme_juridique.code
+main_dimensions.dim_utilisateur:
+  table: dim_utilisateur
+  schema: main_dimensions
+  description: Table des utilisateurs internes (gestionnaires de paie, agents). Contient
+    les informations identité et de profil des collaborateurs ayant accès au système.
+  columns:
+    nom:
+      name: main_dimensions.dim_utilisateur.nom
+      type: character varying
+      description: Nom descriptif associé à un identifiant
+    prenom:
+      name: main_dimensions.dim_utilisateur.prenom
+      type: character varying
+      description: Prénom du salarié
+    nom_naissance:
+      name: main_dimensions.dim_utilisateur.nom_naissance
+      type: character varying
+      description: Nom de naissance du salarié, pouvant différer du nom usuel en cas
+        de mariage
+    matricule:
+      name: main_dimensions.dim_utilisateur.matricule
+      type: character varying
+      description: Identifiant interne attribué au salarié dans le système de gestion
+        Distinct du salarie_id, il peut suivre une convention de nommage propre employeur
+    telephone:
+      name: main_dimensions.dim_utilisateur.telephone
+      type: character varying
+      description: Numéro de téléphone principal du salarié
+    email:
+      name: main_dimensions.dim_utilisateur.email
+      type: character varying
+      description: Adresse email personnelle ou professionnelle du salarié
+    souscription_id:
+      name: main_dimensions.dim_utilisateur.souscription_id
+      type: uuid
+      description: Identifiant de la souscription associée à entité (salarié, établissement
+        ou contrat)
+  joins: {}
+main_dimensions.dim_salarie:
+  table: dim_salarie
+  schema: main_dimensions
+  description: Table centrale des salariés. Contient des informations personnelles,
+    administratives et contractuelles des salariés
+  gold: true
+  columns:
+    salarie_id:
+      name: main_dimensions.dim_salarie.salarie_id
+      gold: true
+      type: uuid
+      description: Identifiant unique du salarié
+    matricule:
+      name: main_dimensions.dim_salarie.matricule
+      type: character varying
+      description: Identifiant interne attribué au salarié dans le système de gestion
+        Distinct du salarie_id, il peut suivre une convention de nommage propre employeur
+    nom:
+      name: main_dimensions.dim_salarie.nom
+      type: character varying
+      gold: true
+      description: Nom descriptif associé à un identifiant
+    nom_naissance:
+      name: main_dimensions.dim_salarie.nom_naissance
+      type: character varying
+      description: Nom de naissance du salarié, pouvant différer du nom usuel en cas
+        de mariage
+    prenom:
+      name: main_dimensions.dim_salarie.prenom
+      type: character varying
+      gold: true
+      description: Prénom du salarié
+    situation_familiale:
+      name: main_dimensions.dim_salarie.situation_familiale
+      type: character varying
+      description: Situation familiale déclarée du salarié
+    type_titre_sejour:
+      name: main_dimensions.dim_salarie.type_titre_sejour
+      type: character varying
+      description: Type de titre de séjour pour les salariés étrangers Vide si non
+        applicable
+    nationalite:
+      name: main_dimensions.dim_salarie.nationalite
+      type: character varying
+      description: Nationalité du salarié
+    sexe:
+      name: main_dimensions.dim_salarie.sexe
+      type: character varying
+      description: Sexe du salarié
+    date_naissance:
+      name: main_dimensions.dim_salarie.date_naissance
+      type: date
+      description: Date de naissance du salarié, utilisée notamment pour le calcul
+        de âge et les déclarations sociales
+    age:
+      name: main_dimensions.dim_salarie.age
+      type: bigint
+      description: Âge du salarié en années entières, calculé à partir de la date
+        de naissance
+    numero_secu:
+      name: main_dimensions.dim_salarie.numero_secu
+      type: character varying
+      description: Numéro de sécurité sociale (NIR) du salarié sur 15 chiffres Identifiant
+        officiel pour les déclarations sociales
+    statut_creation:
+      name: main_dimensions.dim_salarie.statut_creation
+      type: character varying
+      description: Identifiant de la souscription liée à la création du dossier Représente
+        état initial du dossier lors de son ouverture
+    souscription_id:
+      name: main_dimensions.dim_salarie.souscription_id
+      type: uuid
+      description: Identifiant de la souscription associée à entité (salarié, établissement
+        ou contrat)
+    adresse:
+      name: main_dimensions.dim_salarie.adresse
+      type: character varying
+      description: Adresse principale du domicile du salarié (numéro et rue)
+    complement_adresse:
+      name: main_dimensions.dim_salarie.complement_adresse
+      type: character varying
+      description: Informations complémentaires à adresse du domicile (bâtiment, étage,
+        lieu-dit, etc)
+    code_postal:
+      name: main_dimensions.dim_salarie.code_postal
+      type: character varying
+      description: Code postal du domicile ou établissement
+    ville:
+      name: main_dimensions.dim_salarie.ville
+      type: character varying
+      description: Ville du domicile du salarié ou de localisation établissement
+    pays:
+      name: main_dimensions.dim_salarie.pays
+      type: character varying
+      description: Pays du domicile du salarié
+    telephone:
+      name: main_dimensions.dim_salarie.telephone
+      type: character varying
+      description: Numéro de téléphone principal du salarié
+    email:
+      name: main_dimensions.dim_salarie.email
+      type: character varying
+      description: Adresse email personnelle ou professionnelle du salarié
+    _deleted:
+      name: main_dimensions.dim_salarie._deleted
+      type: timestamp without time zone
+      description: Timestamp de suppression logique de enregistrement Si renseigné,
+        la ligne est considérée comme supprimée mais conservée en base pour lhistorique
+  joins:
+    salarie_id:
+      name: main_dimensions.dim_salarie.salarie_id
+      source: main_facts.fact_contrat
+      sourceName: main_facts.fact_contrat.salarie_id
+main_dimensions.dim_contact:
+  table: dim_contact
+  schema: main_dimensions
+  description: Table des contacts associés à une entité (salarié, employeur). Contient
+    les informations de joignabilité (nom, prénom, téléphone, email) et le rôle du
+    contact dans le contexte de la souscription.
+  columns:
+    id:
+      name: main_dimensions.dim_contact.id
+      type: uuid
+      description: Identifiant unique enregistrement (clé primaire UUID)
+    nom:
+      name: main_dimensions.dim_contact.nom
+      type: character varying
+      description: Nom descriptif associé à un identifiant
+    prenom:
+      name: main_dimensions.dim_contact.prenom
+      type: character varying
+      description: Prénom du salarié
+    nom_naissance:
+      name: main_dimensions.dim_contact.nom_naissance
+      type: character varying
+      description: Nom de naissance du salarié, pouvant différer du nom usuel en cas
+        de mariage
+    telephone:
+      name: main_dimensions.dim_contact.telephone
+      type: character varying
+      description: Numéro de téléphone principal du salarié
+    email:
+      name: main_dimensions.dim_contact.email
+      type: character varying
+      description: Adresse email personnelle ou professionnelle du salarié
+    souscription_id:
+      name: main_dimensions.dim_contact.souscription_id
+      type: uuid
+      description: Identifiant de la souscription associée à entité (salarié, établissement
+        ou contrat)
+    _deleted:
+      name: main_dimensions.dim_contact._deleted
+      type: timestamp without time zone
+      description: Timestamp de suppression logique de enregistrement Si renseigné,
+        la ligne est considérée comme supprimée mais conservée en base pour lhistorique
+  joins: {}
+main_dimensions.dim_type_absence:
+  table: dim_type_absence
+  schema: main_dimensions
+  description: Table de référence des types absence. Contient les règles de gestion
+    associées à chaque type (maintien salaire, pénalisation RTT/congés/ancienneté,
+    comptage en temps effectif).
+  columns:
+    code:
+      name: main_dimensions.dim_type_absence.code
+      type: character varying
+      description: Code à 2 ou 3 chiffres identifiant représentant une catégorie ou
+        une valeur de référence Sert de clé de liaison entre les tables
+    libelle:
+      name: main_dimensions.dim_type_absence.libelle
+      type: character varying
+      description: Description textuelle lisible associée à un code de référence Représente
+        la signification métier de la valeur codifiée
+  joins:
+    code:
+      name: main_dimensions.dim_type_absence.code
+      source: main_facts.fact_absence
+      sourceName: main_facts.fact_absence.code_absence
+main_dimensions.dim_secteur_activite:
+  table: dim_secteur_activite
+  schema: main_dimensions
+  description: Table de référence des secteurs activité économique (codes NAF/APE).
+    Associe un code à son libellé officiel INSEE.
+  columns:
+    code:
+      name: main_dimensions.dim_secteur_activite.code
+      type: character varying
+      description: Code à 2 ou 3 chiffres identifiant représentant une catégorie ou
+        une valeur de référence Sert de clé de liaison entre les tables
+    libelle:
+      name: main_dimensions.dim_secteur_activite.libelle
+      type: character varying
+      description: Description textuelle lisible associée à un code de référence Représente
+        la signification métier de la valeur codifiée
+  joins: {}

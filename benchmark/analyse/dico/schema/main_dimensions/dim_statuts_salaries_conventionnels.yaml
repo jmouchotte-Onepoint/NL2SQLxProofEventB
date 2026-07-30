@@ -1,0 +1,14 @@
+table: dim_statuts_salaries_conventionnels
+schema: main_dimensions
+description: Table de référence des statuts salariés définis par les conventions collectives (ex cadre, non-cadre, agent de maîtrise). Associe un code à son libellé conventionnel.
+columns:
+  - name: code
+    type: character varying
+  - name: libelle
+    type: character varying
+joins:
+  - columns: code
+    source:
+      table: fact_contrat
+      schema: main_facts
+      columns: code_statut_professionnel

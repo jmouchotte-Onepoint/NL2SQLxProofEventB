@@ -39,26 +39,22 @@ class ColumnBuilder:
         # Tracker la frequence d'apparition
         dfTracker = defaultdict(lambda: defaultdict(set))
         tableNgramTf = defaultdict(lambda: defaultdict(Counter))
-        # Construction de la Map   
-        for schemaName, listTable in dicoEntry.items():
-            # Exploration pour chaque table
-            for tableName, tableData in listTable.items():
-                schemaTableName = f"{schemaName}.{tableName}"
-                # Récupération Description + Nom des colonnes
-                for columns in tableData[SQL.COLONNES.value]:
-                    columnsName = columns[SQL.NAME.value]
-                    description = f"{columns[SQL.NAME.value]} {columnsName}"
-                    ngrams = NGramPreprocessor.getKeywordsFromNGrams(description, (1,2))
-                    # Ajout du nom de la colonne & mots clefs associées pour renforcer
-                    cleanColumnsName = columnsName.replace("_"," ")
-                    for token in NGramPreprocessor.getKeywordsFromNGrams(cleanColumnsName, (1,2)):
-                        tableNgramTf[schemaTableName][columnsName][token] += 1
-                        dfTracker[schemaTableName][token].add(columnsName)
-                    # Association & Count des tokens / tables / colonnes
-                    for token in ngrams:
-                        tableNgramTf[schemaTableName][columnsName][token] += 1
-                    for token in set(ngrams):
-                        dfTracker[schemaTableName][token].add(columnsName)
+        # Exploration pour chaque table
+        for schemaTableName, tableData in dicoEntry.items():
+            # Récupération Description + Nom des colonnes
+            for columnsName, columnsData in tableData[SQL.COLONNES.value].items():
+                description = f"{columnsData[SQL.NAME.value]} {columnsName}"
+                ngrams = NGramPreprocessor.getKeywordsFromNGrams(description, (1,2))
+                # Ajout du nom de la colonne & mots clefs associées pour renforcer
+                cleanColumnsName = columnsName.replace("_"," ")
+                for token in NGramPreprocessor.getKeywordsFromNGrams(cleanColumnsName, (1,2)):
+                    tableNgramTf[schemaTableName][columnsName][token] += 1
+                    dfTracker[schemaTableName][token].add(columnsName)
+                # Association & Count des tokens / tables / colonnes
+                for token in ngrams:
+                    tableNgramTf[schemaTableName][columnsName][token] += 1
+                for token in set(ngrams):
+                    dfTracker[schemaTableName][token].add(columnsName)
         if debug: 
             print(f"[build] {len(tableNgramTf)} tables indexées")
         return tableNgramTf, dfTracker

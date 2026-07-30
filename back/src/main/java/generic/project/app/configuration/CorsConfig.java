@@ -33,7 +33,7 @@ public class CorsConfig {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 if (corsConfigProperties.getAllowedOrigins() == null && corsConfigProperties.getAllowedOriginPatterns() == null) {
-                        log.warn("Global CORS configuration skipped. Neither 'generic." + applicationName + ".endpoints.web.cors.allowed-origins' nor 'generic."
+                    log.warn("Global CORS configuration skipped. Neither 'generic." + applicationName + ".endpoints.web.cors.allowed-origins' nor 'generic."
                             + applicationName + ".endpoints.web.cors.allowed-origin-patterns' are defined.");
                     return;
                 }

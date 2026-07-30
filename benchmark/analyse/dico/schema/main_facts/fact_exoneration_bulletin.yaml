@@ -1,0 +1,24 @@
+table: fact_exoneration_bulletin
+schema: main_facts
+description: Table de faits des exonérations de cotisations par bulletin de paie. Contient les montants des réductions et exonérations appliquées (Fillon, heures supplémentaires, ZRR).
+columns:
+  - name: bulletin_id
+    type: uuid
+  - name: total_cotisation_fillon
+    type: numeric
+  - name: total_cotisation_heure_supp
+    type: numeric
+  - name: cotisation_zrr
+    type: numeric
+  - name: souscription_id
+    type: uuid
+  - name: _last_update
+    type: timestamp without time zone
+  - name: _deleted
+    type: timestamp without time zone
+joins:
+  - columns: salarie_id
+    source:
+      schema: main_facts
+      table: fact_contrat
+      columns: salarie_id

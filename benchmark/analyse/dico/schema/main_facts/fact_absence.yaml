@@ -1,0 +1,59 @@
+table: fact_absence
+schema: main_facts
+description: Table de faits des absences déclarées par salarié. Chaque ligne représente une période absence avec ses dates, son type, et les indicateurs de maintien de salaire et de jours associés.
+columns:
+  - name: id
+    type: uuid
+  - name: salarie_id
+    type: uuid
+  - name: code_absence
+    type: character varying
+  - name: libelle_absence
+    type: character varying
+  - name: categorie_absence
+    type: character varying
+  - name: periode_debut
+    type: date
+  - name: periode_debut_demi_journee
+    type: character varying
+  - name: periode_fin
+    type: date
+  - name: periode_fin_demi_journee
+    type: character varying
+  - name: maintien_salaire
+    type: numeric
+  - name: nb_jours_calendaires
+    type: numeric
+  - name: carence_employeur_conventionnelle
+    type: numeric
+  - name: nb_jours_100
+    type: smallint
+  - name: nb_jours_90
+    type: smallint
+  - name: nb_jours_66
+    type: smallint
+  - name: nb_jours_30
+    type: smallint
+  - name: souscription_id
+    type: uuid
+  - name: _deleted
+    type: timestamp without time zone
+  - name: _last_update
+    type: timestamp without time zone
+joins:
+  - columns: salarie_id
+    source:
+      schema: main_facts
+      table: fact_contrat
+      columns: salarie_id
+  - columns: salarie_id
+    source:
+      schema: main_dimensions
+      table: dim_salarie
+      columns: salarie_id
+  - columns: code_absence
+    source:
+      schema: main_dimensions
+      table: dim_type_absence
+      columns: code
+      

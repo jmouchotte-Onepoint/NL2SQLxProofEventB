@@ -1,0 +1,14 @@
+table: dim_motifs_fin_contrat
+schema: main_dimensions
+description: Table de référence des motifs de fin de contrat de travail. Associe un code à son libellé décrivant la cause de rupture ou de fin du contrat (démission, licenciement, rupture conventionnelle, etc.).
+columns:
+  - name: code
+    type: character varying
+  - name: libelle
+    type: character varying
+joins:
+  - columns: code
+    source:
+      table: fact_contrat
+      schema: main_facts
+      columns: code_motif_fin_contrat

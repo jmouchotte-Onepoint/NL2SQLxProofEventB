@@ -1,0 +1,14 @@
+table: dim_unite_mesure_quotite_travail
+schema: main_dimensions
+description: Table de référence des unités de mesure du temps de travail (ex heures, jours). Associe un code à 2 chiffres à son libellé descriptif.
+columns:
+  - name: code
+    type: character varying
+  - name: libelle
+    type: character varying
+joins:
+  - columns: code
+    source:
+      table: fact_contrat
+      schema: main_facts
+      columns: code_unite_temps_travail

@@ -1,0 +1,8 @@
+table: dim_motif_recours
+schema: main_dimensions
+description: Table de référence des motifs de recours au CDD ou intérim. Associe un code à son libellé justifiant le recours à un contrat temporaire.
+columns:
+  - name: code
+    type: character varying
+  - name: libelle
+    type: character varying

@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <databaseChangeLog
-        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
-        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.8.xsd">
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.5.xsd"
+        logicalFilePath="db/0.0.1/changelog.xml">
 
-    <changeSet id="0.0.1-minimal-fact-contrat" author="generic-project">
-        <sqlFile path="db/0.0.1/init-db.sql" relativeToChangelogFile="false"/>
+    <changeSet author="jmouchotte" id="INIT-01">
+        <comment>INIT : Création du schéma de la base de données</comment>
+        <sqlFile path="init-db.sql" relativeToChangelogFile="true"/>
     </changeSet>
 </databaseChangeLog>

@@ -1,7 +1,4 @@
 import re
-
-COLUMNS_REGEX = r"\bSELECT\b\s+(?:DISTINCT\s+|ALL\s+)?(.*?)\s+\bFROM\b"
-
 class SqlHelper:
 
     def __init__(self, sql: str):
@@ -18,7 +15,7 @@ class SqlHelper:
             if alias:
                 alias_map[alias.lower()] = table  
         return alias_map
-
+    
     # Supprime le bruit de la requête et les alias
     def getCleanAndNormalizeSql(self, sql: str, sqlMapTableAlias: dict):
         sql = re.sub(r"\s+|;", " ", sql).strip()
@@ -37,3 +34,11 @@ class SqlHelper:
     def getListColumns(self):
         columns = re.findall(r"\b\w+\.\w+\.\w+\b", self.sqlCleaned)
         return columns
+
+    # Récupération de tous les JOINS
+    def getListJoins(self):
+        sqlJoin = []
+        for allJoinConditions in re.findall(r"\bON\b\s*(.+?)(?=\b(?:WHERE|JOIN|GROUP|ORDER|HAVING|LIMIT|LEFT|RIGHT|FULL|CROSS|INNER|UNION)\b|$)", self.sqlCleaned, re.I):
+            colonneA, colonneB = allJoinConditions.replace(" ","").split("=")
+            sqlJoin.append([min(colonneA, colonneB),max(colonneA, colonneB)])
+        return sqlJoin
